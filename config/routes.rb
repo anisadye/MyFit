@@ -1,5 +1,9 @@
 Rails.application.routes.draw do
+  devise_for :users
   # Routes for the Fitness class resource:
+
+  # HOMEPAGE
+  get("/", { :controller => "pages", :action => "home" })
 
   # CREATE
   post("/insert_fitness_class", { :controller => "fitness_classes", :action => "create" })
