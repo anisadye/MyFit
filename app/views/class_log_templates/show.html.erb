@@ -1,0 +1,111 @@
+<h1>
+  Class log #<%= @the_class_log.id %> details
+</h1>
+
+<article>
+  <div>
+    <a href="/class_logs">
+      Go back
+    </a>
+  </div>
+
+  <div>
+    <a href="/delete_class_log/<%= @the_class_log.id %>">
+      Delete class log
+    </a>
+  </div>
+  <dl>
+    <dt>
+      User
+    </dt>
+    <dd>
+      <%= @the_class_log.user_id %>
+    </dd>
+
+    <dt>
+      Class
+    </dt>
+    <dd>
+      <%= @the_class_log.class_id %>
+    </dd>
+
+    <dt>
+      Date attended
+    </dt>
+    <dd>
+      <%= @the_class_log.date_attended %>
+    </dd>
+
+    <dt>
+      Notes
+    </dt>
+    <dd>
+      <%= @the_class_log.notes %>
+    </dd>
+
+    <dt>
+      Created at
+    </dt>
+    <dd>
+      <%= time_ago_in_words(@the_class_log.created_at) %> ago
+    </dd>
+
+    <dt>
+      Updated at
+    </dt>
+    <dd>
+      <%= time_ago_in_words(@the_class_log.updated_at) %> ago
+    </dd>
+  </dl>
+</article>
+
+<hr>
+
+
+<article>
+  <header>
+    <h2>
+      Edit class log
+    </h2>
+  </header>
+
+  <form action="/modify_class_log/<%= @the_class_log.id %>"  method="post" >
+    <div>
+      <label for="user_id_box">
+        User
+      </label>
+
+      <input type="text" id="user_id_box" name="query_user_id" value="<%= @the_class_log.user_id %>">
+    </div>
+
+    <div>
+      <label for="class_id_box">
+        Class
+      </label>
+
+      <input type="text" id="class_id_box" name="query_class_id" value="<%= @the_class_log.class_id %>">
+    </div>
+
+    <div>
+      <label for="date_attended_box">
+        Date attended
+      </label>
+
+      <input type="date" id="date_attended_box" name="query_date_attended" value="<%= @the_class_log.date_attended %>">
+    </div>
+
+    <div>
+      <label for="notes_box">
+        Notes
+      </label>
+
+      <input type="text" id="notes_box" name="query_notes" value="<%= @the_class_log.notes %>">
+    </div>
+
+    <button type="submit">
+      Update class log
+    </button>
+  </form>
+</article>
+
+<hr>

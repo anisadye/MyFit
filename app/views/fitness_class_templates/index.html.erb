@@ -1,0 +1,75 @@
+<h1>
+  List of all fitness classes
+</h1>
+
+<hr>
+
+<article>
+  <header>
+    <h2>
+      Add a new fitness class
+    </h2>
+  </header>
+
+  <form action="/insert_fitness_class" method="post">
+    <div>
+      <label for="title_box">
+        Title
+      </label>
+
+      <input type="text" id="title_box" name="query_title">
+    </div>
+
+    <div>
+      <label for="instructor_box">
+        Instructor
+      </label>
+
+      <input type="text" id="instructor_box" name="query_instructor">
+    </div>
+
+    <div>
+      <label for="description_box">
+        Description
+      </label>
+
+      <input type="text" id="description_box" name="query_description">
+    </div>
+
+    <div>
+      <label for="category_box">
+        Category
+      </label>
+
+      <input type="text" id="category_box" name="query_category">
+    </div>
+
+    <div>
+      <label for="duration_min_box">
+        Duration min
+      </label>
+
+      <input type="text" id="duration_min_box" name="query_duration_min">
+    </div>
+
+    <button type="submit">
+      Create fitness class
+    </button>
+  </form>
+</article>
+
+<hr>
+
+<article>
+  <ul>
+    <% @list_of_fitness_classes.each do |a_fitness_class| %>
+      <li>
+        <a href="/fitness_classes/<%= a_fitness_class.id %>">
+          Fitness class #<%= a_fitness_class.id %>
+        </a>
+      </li>
+    <% end %>
+  </ul>
+</article>
+
+<hr>

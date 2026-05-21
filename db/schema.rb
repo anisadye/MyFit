@@ -10,9 +10,49 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_13_202311) do
+ActiveRecord::Schema[8.0].define(version: 2026_05_21_192833) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "class_logs", force: :cascade do |t|
+    t.integer "user_id"
+    t.integer "class_id"
+    t.date "date_attended"
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "exercises", force: :cascade do |t|
+    t.string "name"
+    t.string "muscle_group"
+    t.string "equipment"
+    t.string "difficulty"
+    t.text "instructions"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "fitness_classes", force: :cascade do |t|
+    t.string "title"
+    t.string "instructor"
+    t.text "description"
+    t.string "category"
+    t.integer "duration_min"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "plan_exercises", force: :cascade do |t|
+    t.integer "exercise_id"
+    t.integer "workout_plan_id"
+    t.integer "sets"
+    t.integer "reps"
+    t.integer "day_offset"
+    t.integer "order_within_workout"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
 
   create_table "solid_cable_messages", force: :cascade do |t|
     t.binary "channel", null: false
@@ -154,6 +194,51 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_13_202311) do
     t.index ["expires_at"], name: "index_solid_queue_semaphores_on_expires_at"
     t.index ["key", "value"], name: "index_solid_queue_semaphores_on_key_and_value"
     t.index ["key"], name: "index_solid_queue_semaphores_on_key", unique: true
+  end
+
+  create_table "user_saved_plans", force: :cascade do |t|
+    t.integer "user_id"
+    t.integer "workout_plan_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "users", force: :cascade do |t|
+    t.string "email"
+    t.string "password_hash"
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "workout_log_exercises", force: :cascade do |t|
+    t.integer "workout_log_id"
+    t.integer "exercise_id"
+    t.integer "weight_used_lbs"
+    t.integer "reps"
+    t.integer "sets"
+    t.boolean "completed"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "workout_logs", force: :cascade do |t|
+    t.integer "user_id"
+    t.date "day_of_workout"
+    t.integer "duration_minutes"
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "workout_plans", force: :cascade do |t|
+    t.string "title"
+    t.string "difficulty"
+    t.text "description"
+    t.integer "estimated_duration_min"
+    t.boolean "is_public"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   add_foreign_key "solid_queue_blocked_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade

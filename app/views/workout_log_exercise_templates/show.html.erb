@@ -1,0 +1,141 @@
+<h1>
+  Workout log exercise #<%= @the_workout_log_exercise.id %> details
+</h1>
+
+<article>
+  <div>
+    <a href="/workout_log_exercises">
+      Go back
+    </a>
+  </div>
+
+  <div>
+    <a href="/delete_workout_log_exercise/<%= @the_workout_log_exercise.id %>">
+      Delete workout log exercise
+    </a>
+  </div>
+  <dl>
+    <dt>
+      Workout log
+    </dt>
+    <dd>
+      <%= @the_workout_log_exercise.workout_log_id %>
+    </dd>
+
+    <dt>
+      Exercise
+    </dt>
+    <dd>
+      <%= @the_workout_log_exercise.exercise_id %>
+    </dd>
+
+    <dt>
+      Weight used lbs
+    </dt>
+    <dd>
+      <%= @the_workout_log_exercise.weight_used_lbs %>
+    </dd>
+
+    <dt>
+      Reps
+    </dt>
+    <dd>
+      <%= @the_workout_log_exercise.reps %>
+    </dd>
+
+    <dt>
+      Sets
+    </dt>
+    <dd>
+      <%= @the_workout_log_exercise.sets %>
+    </dd>
+
+    <dt>
+      Completed
+    </dt>
+    <dd>
+      <%= @the_workout_log_exercise.completed %>
+    </dd>
+
+    <dt>
+      Created at
+    </dt>
+    <dd>
+      <%= time_ago_in_words(@the_workout_log_exercise.created_at) %> ago
+    </dd>
+
+    <dt>
+      Updated at
+    </dt>
+    <dd>
+      <%= time_ago_in_words(@the_workout_log_exercise.updated_at) %> ago
+    </dd>
+  </dl>
+</article>
+
+<hr>
+
+
+<article>
+  <header>
+    <h2>
+      Edit workout log exercise
+    </h2>
+  </header>
+
+  <form action="/modify_workout_log_exercise/<%= @the_workout_log_exercise.id %>"  method="post" >
+    <div>
+      <label for="workout_log_id_box">
+        Workout log
+      </label>
+
+      <input type="text" id="workout_log_id_box" name="query_workout_log_id" value="<%= @the_workout_log_exercise.workout_log_id %>">
+    </div>
+
+    <div>
+      <label for="exercise_id_box">
+        Exercise
+      </label>
+
+      <input type="text" id="exercise_id_box" name="query_exercise_id" value="<%= @the_workout_log_exercise.exercise_id %>">
+    </div>
+
+    <div>
+      <label for="weight_used_lbs_box">
+        Weight used lbs
+      </label>
+
+      <input type="text" id="weight_used_lbs_box" name="query_weight_used_lbs" value="<%= @the_workout_log_exercise.weight_used_lbs %>">
+    </div>
+
+    <div>
+      <label for="reps_box">
+        Reps
+      </label>
+
+      <input type="text" id="reps_box" name="query_reps" value="<%= @the_workout_log_exercise.reps %>">
+    </div>
+
+    <div>
+      <label for="sets_box">
+        Sets
+      </label>
+
+      <input type="text" id="sets_box" name="query_sets" value="<%= @the_workout_log_exercise.sets %>">
+    </div>
+
+    <div>
+      <label for="completed_box">
+        Completed
+      </label>
+
+      <input type="text" id="completed_box" name="query_completed" value="<%= @the_workout_log_exercise.completed %>">
+    </div>
+
+    <button type="submit">
+      Update workout log exercise
+    </button>
+  </form>
+</article>
+
+<hr>

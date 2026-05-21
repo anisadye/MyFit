@@ -1,0 +1,141 @@
+<h1>
+  Plan exercise #<%= @the_plan_exercise.id %> details
+</h1>
+
+<article>
+  <div>
+    <a href="/plan_exercises">
+      Go back
+    </a>
+  </div>
+
+  <div>
+    <a href="/delete_plan_exercise/<%= @the_plan_exercise.id %>">
+      Delete plan exercise
+    </a>
+  </div>
+  <dl>
+    <dt>
+      Exercise
+    </dt>
+    <dd>
+      <%= @the_plan_exercise.exercise_id %>
+    </dd>
+
+    <dt>
+      Workout plan
+    </dt>
+    <dd>
+      <%= @the_plan_exercise.workout_plan_id %>
+    </dd>
+
+    <dt>
+      Sets
+    </dt>
+    <dd>
+      <%= @the_plan_exercise.sets %>
+    </dd>
+
+    <dt>
+      Reps
+    </dt>
+    <dd>
+      <%= @the_plan_exercise.reps %>
+    </dd>
+
+    <dt>
+      Day offset
+    </dt>
+    <dd>
+      <%= @the_plan_exercise.day_offset %>
+    </dd>
+
+    <dt>
+      Order within workout
+    </dt>
+    <dd>
+      <%= @the_plan_exercise.order_within_workout %>
+    </dd>
+
+    <dt>
+      Created at
+    </dt>
+    <dd>
+      <%= time_ago_in_words(@the_plan_exercise.created_at) %> ago
+    </dd>
+
+    <dt>
+      Updated at
+    </dt>
+    <dd>
+      <%= time_ago_in_words(@the_plan_exercise.updated_at) %> ago
+    </dd>
+  </dl>
+</article>
+
+<hr>
+
+
+<article>
+  <header>
+    <h2>
+      Edit plan exercise
+    </h2>
+  </header>
+
+  <form action="/modify_plan_exercise/<%= @the_plan_exercise.id %>"  method="post" >
+    <div>
+      <label for="exercise_id_box">
+        Exercise
+      </label>
+
+      <input type="text" id="exercise_id_box" name="query_exercise_id" value="<%= @the_plan_exercise.exercise_id %>">
+    </div>
+
+    <div>
+      <label for="workout_plan_id_box">
+        Workout plan
+      </label>
+
+      <input type="text" id="workout_plan_id_box" name="query_workout_plan_id" value="<%= @the_plan_exercise.workout_plan_id %>">
+    </div>
+
+    <div>
+      <label for="sets_box">
+        Sets
+      </label>
+
+      <input type="text" id="sets_box" name="query_sets" value="<%= @the_plan_exercise.sets %>">
+    </div>
+
+    <div>
+      <label for="reps_box">
+        Reps
+      </label>
+
+      <input type="text" id="reps_box" name="query_reps" value="<%= @the_plan_exercise.reps %>">
+    </div>
+
+    <div>
+      <label for="day_offset_box">
+        Day offset
+      </label>
+
+      <input type="text" id="day_offset_box" name="query_day_offset" value="<%= @the_plan_exercise.day_offset %>">
+    </div>
+
+    <div>
+      <label for="order_within_workout_box">
+        Order within workout
+      </label>
+
+      <input type="text" id="order_within_workout_box" name="query_order_within_workout" value="<%= @the_plan_exercise.order_within_workout %>">
+    </div>
+
+    <button type="submit">
+      Update plan exercise
+    </button>
+  </form>
+</article>
+
+<hr>

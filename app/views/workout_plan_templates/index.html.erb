@@ -1,0 +1,75 @@
+<h1>
+  List of all workout plans
+</h1>
+
+<hr>
+
+<article>
+  <header>
+    <h2>
+      Add a new workout plan
+    </h2>
+  </header>
+
+  <form action="/insert_workout_plan" method="post">
+    <div>
+      <label for="title_box">
+        Title
+      </label>
+
+      <input type="text" id="title_box" name="query_title">
+    </div>
+
+    <div>
+      <label for="difficulty_box">
+        Difficulty
+      </label>
+
+      <input type="text" id="difficulty_box" name="query_difficulty">
+    </div>
+
+    <div>
+      <label for="description_box">
+        Description
+      </label>
+
+      <input type="text" id="description_box" name="query_description">
+    </div>
+
+    <div>
+      <label for="estimated_duration_min_box">
+        Estimated duration min
+      </label>
+
+      <input type="text" id="estimated_duration_min_box" name="query_estimated_duration_min">
+    </div>
+
+    <div>
+      <label for="is_public_box">
+        Is public
+      </label>
+
+      <input type="text" id="is_public_box" name="query_is_public">
+    </div>
+
+    <button type="submit">
+      Create workout plan
+    </button>
+  </form>
+</article>
+
+<hr>
+
+<article>
+  <ul>
+    <% @list_of_workout_plans.each do |a_workout_plan| %>
+      <li>
+        <a href="/workout_plans/<%= a_workout_plan.id %>">
+          Workout plan #<%= a_workout_plan.id %>
+        </a>
+      </li>
+    <% end %>
+  </ul>
+</article>
+
+<hr>

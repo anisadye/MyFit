@@ -1,0 +1,126 @@
+<h1>
+  Workout plan #<%= @the_workout_plan.id %> details
+</h1>
+
+<article>
+  <div>
+    <a href="/workout_plans">
+      Go back
+    </a>
+  </div>
+
+  <div>
+    <a href="/delete_workout_plan/<%= @the_workout_plan.id %>">
+      Delete workout plan
+    </a>
+  </div>
+  <dl>
+    <dt>
+      Title
+    </dt>
+    <dd>
+      <%= @the_workout_plan.title %>
+    </dd>
+
+    <dt>
+      Difficulty
+    </dt>
+    <dd>
+      <%= @the_workout_plan.difficulty %>
+    </dd>
+
+    <dt>
+      Description
+    </dt>
+    <dd>
+      <%= @the_workout_plan.description %>
+    </dd>
+
+    <dt>
+      Estimated duration min
+    </dt>
+    <dd>
+      <%= @the_workout_plan.estimated_duration_min %>
+    </dd>
+
+    <dt>
+      Is public
+    </dt>
+    <dd>
+      <%= @the_workout_plan.is_public %>
+    </dd>
+
+    <dt>
+      Created at
+    </dt>
+    <dd>
+      <%= time_ago_in_words(@the_workout_plan.created_at) %> ago
+    </dd>
+
+    <dt>
+      Updated at
+    </dt>
+    <dd>
+      <%= time_ago_in_words(@the_workout_plan.updated_at) %> ago
+    </dd>
+  </dl>
+</article>
+
+<hr>
+
+
+<article>
+  <header>
+    <h2>
+      Edit workout plan
+    </h2>
+  </header>
+
+  <form action="/modify_workout_plan/<%= @the_workout_plan.id %>"  method="post" >
+    <div>
+      <label for="title_box">
+        Title
+      </label>
+
+      <input type="text" id="title_box" name="query_title" value="<%= @the_workout_plan.title %>">
+    </div>
+
+    <div>
+      <label for="difficulty_box">
+        Difficulty
+      </label>
+
+      <input type="text" id="difficulty_box" name="query_difficulty" value="<%= @the_workout_plan.difficulty %>">
+    </div>
+
+    <div>
+      <label for="description_box">
+        Description
+      </label>
+
+      <input type="text" id="description_box" name="query_description" value="<%= @the_workout_plan.description %>">
+    </div>
+
+    <div>
+      <label for="estimated_duration_min_box">
+        Estimated duration min
+      </label>
+
+      <input type="text" id="estimated_duration_min_box" name="query_estimated_duration_min" value="<%= @the_workout_plan.estimated_duration_min %>">
+    </div>
+
+    <div>
+      <label for="is_public_box">
+        Is public
+      </label>
+
+      <input type="text" id="is_public_box" name="query_is_public" value="<%= @the_workout_plan.is_public %>">
+    </div>
+
+    <button type="submit">
+      Update workout plan
+    </button>
+  </form>
+</article>
+
+<hr>

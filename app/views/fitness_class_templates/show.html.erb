@@ -1,0 +1,126 @@
+<h1>
+  Fitness class #<%= @the_fitness_class.id %> details
+</h1>
+
+<article>
+  <div>
+    <a href="/fitness_classes">
+      Go back
+    </a>
+  </div>
+
+  <div>
+    <a href="/delete_fitness_class/<%= @the_fitness_class.id %>">
+      Delete fitness class
+    </a>
+  </div>
+  <dl>
+    <dt>
+      Title
+    </dt>
+    <dd>
+      <%= @the_fitness_class.title %>
+    </dd>
+
+    <dt>
+      Instructor
+    </dt>
+    <dd>
+      <%= @the_fitness_class.instructor %>
+    </dd>
+
+    <dt>
+      Description
+    </dt>
+    <dd>
+      <%= @the_fitness_class.description %>
+    </dd>
+
+    <dt>
+      Category
+    </dt>
+    <dd>
+      <%= @the_fitness_class.category %>
+    </dd>
+
+    <dt>
+      Duration min
+    </dt>
+    <dd>
+      <%= @the_fitness_class.duration_min %>
+    </dd>
+
+    <dt>
+      Created at
+    </dt>
+    <dd>
+      <%= time_ago_in_words(@the_fitness_class.created_at) %> ago
+    </dd>
+
+    <dt>
+      Updated at
+    </dt>
+    <dd>
+      <%= time_ago_in_words(@the_fitness_class.updated_at) %> ago
+    </dd>
+  </dl>
+</article>
+
+<hr>
+
+
+<article>
+  <header>
+    <h2>
+      Edit fitness class
+    </h2>
+  </header>
+
+  <form action="/modify_fitness_class/<%= @the_fitness_class.id %>"  method="post" >
+    <div>
+      <label for="title_box">
+        Title
+      </label>
+
+      <input type="text" id="title_box" name="query_title" value="<%= @the_fitness_class.title %>">
+    </div>
+
+    <div>
+      <label for="instructor_box">
+        Instructor
+      </label>
+
+      <input type="text" id="instructor_box" name="query_instructor" value="<%= @the_fitness_class.instructor %>">
+    </div>
+
+    <div>
+      <label for="description_box">
+        Description
+      </label>
+
+      <input type="text" id="description_box" name="query_description" value="<%= @the_fitness_class.description %>">
+    </div>
+
+    <div>
+      <label for="category_box">
+        Category
+      </label>
+
+      <input type="text" id="category_box" name="query_category" value="<%= @the_fitness_class.category %>">
+    </div>
+
+    <div>
+      <label for="duration_min_box">
+        Duration min
+      </label>
+
+      <input type="text" id="duration_min_box" name="query_duration_min" value="<%= @the_fitness_class.duration_min %>">
+    </div>
+
+    <button type="submit">
+      Update fitness class
+    </button>
+  </form>
+</article>
+
+<hr>
