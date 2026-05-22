@@ -1,54 +1,20 @@
-<h1>
-  List of all user saved plans
-</h1>
+<h1>My Saved Plans</h1>
 
-<hr>
+<ul>
+  <% @list_of_user_saved_plans.each do |a_user_saved_plan| %>
+    <% matching_workout_plans = WorkoutPlan.where({ :id => a_user_saved_plan.workout_plan_id }) %>
+    <% the_workout_plan = matching_workout_plans.at(0) %>
 
-<article>
-  <header>
-    <h2>
-      Add a new user saved plan
-    </h2>
-  </header>
+    <li>
+      <a href="/workout_plans/<%= the_workout_plan.id %>">
+        <%= the_workout_plan.name %>
+      </a>
 
-  <form action="/insert_user_saved_plan" method="post">
-    <div>
-      <label for="user_id_box">
-        User
-      </label>
-
-      <input type="text" id="user_id_box" name="query_user_id">
-    </div>
-
-    <div>
-      <label for="workout_plan_id_box">
-        Workout plan
-      </label>
-
-      <input type="text" id="workout_plan_id_box" name="query_workout_plan_id">
-    </div>
-
-    <button type="submit">
-      Create user saved plan
-    </button>
-  </form>
-
-</article>
-
-<hr>
-
-<article>
-  <ul>
-    <% @list_of_user_saved_plans.each do |a_user_saved_plan| %>
-      <li>
-        <a href="/user_saved_plans/<%= a_user_saved_plan.id %>">
-          User saved plan #<%= a_user_saved_plan.id %>
-        </a>
-      </li>
-    <% end %>
-  </ul>
-</article>
-
-<hr>
+      <form action="/unsave_workout_plan/<%= the_workout_plan.id %>" method="post">
+        <button type="submit">Unsave</button>
+      </form>
+    </li>
+  <% end %>
+</ul>
 
 <p><a href="/">Back to Dashboard</a></p>

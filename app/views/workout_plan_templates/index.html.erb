@@ -66,8 +66,23 @@
     <% @list_of_workout_plans.each do |a_workout_plan| %>
       <li>
         <a href="/workout_plans/<%= a_workout_plan.id %>">
-          Workout plan #<%= a_workout_plan.id %>
+          <%= a_workout_plan.name %>
         </a>
+
+        <% if current_user != nil %>
+          <% matching_user_saved_plans = UserSavedPlan.where({ :user_id => current_user.id, :workout_plan_id => a_workout_plan.id }) %>
+          <% the_user_saved_plan = matching_user_saved_plans.at(0) %>
+
+          <% if the_user_saved_plan == nil %>
+            <form action="/save_workout_plan/<%= a_workout_plan.id %>" method="post">
+              <button type="submit">Save</button>
+            </form>
+          <% else %>
+            <form action="/unsave_workout_plan/<%= a_workout_plan.id %>" method="post">
+              <button type="submit">Unsave</button>
+            </form>
+          <% end %>
+        <% end %>
       </li>
     <% end %>
   </ul>

@@ -144,6 +144,7 @@ Rails.application.routes.draw do
   # Routes for the User saved plan resource:
 
   # CREATE
+  post("/save_workout_plan/:the_workout_plan_id", { :controller => "user_saved_plans", :action => "create_from_workout_plan" })
   post("/insert_user_saved_plan", { :controller => "user_saved_plans", :action => "create" })
 
   # READ
@@ -156,6 +157,7 @@ Rails.application.routes.draw do
   post("/modify_user_saved_plan/:path_id", { :controller => "user_saved_plans", :action => "update" })
 
   # DELETE
+  post("/unsave_workout_plan/:the_workout_plan_id", { :controller => "user_saved_plans", :action => "destroy_from_workout_plan" })
   get("/delete_user_saved_plan/:path_id", { :controller => "user_saved_plans", :action => "destroy" })
 
   #------------------------------

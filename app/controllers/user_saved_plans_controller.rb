@@ -63,4 +63,41 @@ class UserSavedPlansController < ApplicationController
 
     redirect_to("/user_saved_plans", { :notice => "User saved plan deleted successfully." } )
   end
+
+  def create_from_workout_plan
+    if current_user == nil
+      redirect_to("/users/sign_in")
+    else
+      the_workout_plan_id = params.fetch("the_workout_plan_id")
+
+      matching_user_saved_plans = UserSavedPlan.where({ :user_id => current_user.id, :workout_plan_id => the_workout_plan_id })
+      existing_user_saved_plan = matching_user_saved_plans.at(0)
+
+      if existing_user_saved_plan == nil
+        the_user_saved_plan = UserSavedPlan.new
+        the_user_saved_plan.user_id = current_user.id
+        the_user_saved_plan.workout_plan_id = the_workout_plan_id
+        the_user_saved_plan.save
+      end
+
+      redirect_to("/my_saved_plans")
+    end
+  end
+
+  def destroy_from_workout_plan
+    if current_user == nil
+      redirect_to("/users/sign_in")
+    else
+      the_workout_plan_id = params.fetch("the_workout_plan_id")
+
+      matching_user_saved_plans = UserSavedPlan.where({ :user_id => current_user.id, :workout_plan_id => the_workout_plan_id })
+      the_user_saved_plan = matching_user_saved_plans.at(0)
+
+      if the_user_saved_plan != nil
+        the_user_saved_plan.destroy
+      end
+
+      redirect_to("/my_saved_plans")
+    end
+  end
 end
