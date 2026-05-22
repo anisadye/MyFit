@@ -66,7 +66,7 @@
     <% @list_of_workout_plans.each do |a_workout_plan| %>
       <li>
         <a href="/workout_plans/<%= a_workout_plan.id %>">
-          <%= a_workout_plan.name %>
+          <%= a_workout_plan.title %>
         </a>
 
         <% if current_user != nil %>
