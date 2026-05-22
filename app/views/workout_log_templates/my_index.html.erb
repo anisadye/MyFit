@@ -1,13 +1,70 @@
-<h1>My Workout Logs</h1>
+<h1>
+  List of all workout logs
+</h1>
 
-<ul>
-  <% @list_of_workout_logs.each do |a_workout_log| %>
-    <li>
-      <a href="/workout_logs/<%= a_workout_log.id %>">
-        Workout Log <%= a_workout_log.id %>
-      </a>
-    </li>
-  <% end %>
-</ul>
+<hr>
+
+<article>
+  <header>
+    <h2>
+      Add a new workout log
+    </h2>
+  </header>
+
+  <form action="/insert_workout_log" method="post">
+    <div>
+      <label for="user_id_box">
+        User
+      </label>
+
+      <input type="text" id="user_id_box" name="query_user_id">
+    </div>
+
+    <div>
+      <label for="day_of_workout_box">
+        Day of workout
+      </label>
+
+      <input type="date" id="day_of_workout_box" name="query_day_of_workout">
+    </div>
+
+    <div>
+      <label for="duration_minutes_box">
+        Duration minutes
+      </label>
+
+      <input type="text" id="duration_minutes_box" name="query_duration_minutes">
+    </div>
+
+    <div>
+      <label for="notes_box">
+        Notes
+      </label>
+
+      <input type="text" id="notes_box" name="query_notes">
+    </div>
+
+    <button type="submit">
+      Create workout log
+    </button>
+  </form>
+
+</article>
+
+<hr>
+
+<article>
+  <ul>
+    <% @list_of_workout_logs.each do |a_workout_log| %>
+      <li>
+        <a href="/workout_logs/<%= a_workout_log.id %>">
+          Workout log #<%= a_workout_log.id %>
+        </a>
+      </li>
+    <% end %>
+  </ul>
+</article>
+
+<hr>
 
 <p><a href="/">Back to Dashboard</a></p>

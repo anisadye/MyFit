@@ -1,13 +1,70 @@
-<h1>My Fitness Class Logs</h1>
+<h1>
+  List of all class logs
+</h1>
 
-<ul>
-  <% @list_of_class_logs.each do |a_class_log| %>
-    <li>
-      <a href="/class_logs/<%= a_class_log.id %>">
-        Class Log <%= a_class_log.id %>
-      </a>
-    </li>
-  <% end %>
-</ul>
+<hr>
+
+<article>
+  <header>
+    <h2>
+      Add a new class log
+    </h2>
+  </header>
+
+  <form action="/insert_class_log" method="post">
+    <div>
+      <label for="user_id_box">
+        User
+      </label>
+
+      <input type="text" id="user_id_box" name="query_user_id">
+    </div>
+
+    <div>
+      <label for="class_id_box">
+        Class
+      </label>
+
+      <input type="text" id="class_id_box" name="query_class_id">
+    </div>
+
+    <div>
+      <label for="date_attended_box">
+        Date attended
+      </label>
+
+      <input type="date" id="date_attended_box" name="query_date_attended">
+    </div>
+
+    <div>
+      <label for="notes_box">
+        Notes
+      </label>
+
+      <input type="text" id="notes_box" name="query_notes">
+    </div>
+
+    <button type="submit">
+      Create class log
+    </button>
+  </form>
+
+</article>
+
+<hr>
+
+<article>
+  <ul>
+    <% @list_of_class_logs.each do |a_class_log| %>
+      <li>
+        <a href="/class_logs/<%= a_class_log.id %>">
+          Class log #<%= a_class_log.id %>
+        </a>
+      </li>
+    <% end %>
+  </ul>
+</article>
+
+<hr>
 
 <p><a href="/">Back to Dashboard</a></p>
