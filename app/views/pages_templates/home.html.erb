@@ -1,19 +1,26 @@
-<h1>MyFit Dashboard</h1>
+<main class="container">
+  <h1>MyFit Dashboard</h1>
 
-<p>Welcome, <%= current_user.name %>!</p>
+  <p>Welcome, <%= current_user.name %>!</p>
 
-<form action="/sign_out" method="get">
-  <button type="submit">Sign out</button>
-</form>
+  <nav>
+    <ul>
+      <li><a href="/my_saved_plans">My Saved Plans</a></li>
+      <li><a href="/workout_plans">Workout Plans</a></li>
+      <li><a href="/my_workout_logs">My Workout Logs</a></li>
+      <li><a href="/fitness_classes">Fitness Classes</a></li>
+      <li><a href="/my_class_logs">My Fitness Class Logs</a></li>
+    </ul>
+  </nav>
 
-<form action="/users/edit" method="get">
-  <button type="submit">Update account information</button>
-</form>
+  <article>
+    <form action="/sign_out" method="get">
+      <button type="submit">Sign out</button>
+    </form>
 
-<ul>
-  <li><a href="/my_saved_plans">My Saved Plans</a></li>
-  <li><a href="/workout_plans">Workout Plans</a></li>
-  <li><a href="/my_workout_logs">My Workout Logs</a></li>
-  <li><a href="/fitness_classes">Fitness Classes</a></li>
-  <li><a href="/my_class_logs">My Fitness Class Logs</a></li>
-</ul>
+    <form action="/users/edit" method="get">
+      <button type="submit" class="secondary">Update account information</button>
+    </form>
+  </article>
+
+</main>
