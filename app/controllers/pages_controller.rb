@@ -6,4 +6,11 @@ class PagesController < ApplicationController
       render({ :template => "pages_templates/home" })
     end
   end
+
+  def sign_out_user
+    sign_out(:user)
+    redirect_to("/users/sign_in")
+
+    return
+  end
 end

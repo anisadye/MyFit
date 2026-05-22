@@ -8,6 +8,7 @@ Rails.application.routes.draw do
   get("/my_saved_plans", { :controller => "user_saved_plans", :action => "my_index" })
   get("/my_workout_logs", { :controller => "workout_logs", :action => "my_index" })
   get("/my_class_logs", { :controller => "class_logs", :action => "my_index" })
+  get("/sign_out", { :controller => "pages", :action => "sign_out_user" })
 
   # CREATE
   post("/insert_fitness_class", { :controller => "fitness_classes", :action => "create" })

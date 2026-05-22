@@ -2,6 +2,14 @@
 
 <p>Welcome, <%= current_user.name %>!</p>
 
+<form action="/sign_out" method="get">
+  <button type="submit">Sign out</button>
+</form>
+
+<form action="/users/edit" method="get">
+  <button type="submit">Update account information</button>
+</form>
+
 <ul>
   <li><a href="/my_saved_plans">My Saved Plans</a></li>
   <li><a href="/workout_plans">Workout Plans</a></li>
