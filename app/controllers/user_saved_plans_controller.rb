@@ -7,6 +7,16 @@ class UserSavedPlansController < ApplicationController
     render({ :template => "user_saved_plan_templates/index" })
   end
 
+  def my_index
+    the_user_id = current_user.id
+
+    matching_user_saved_plans = UserSavedPlan.where({ :user_id => the_user_id })
+
+    @list_of_user_saved_plans = matching_user_saved_plans.order({ :created_at => :desc })
+
+    render({ :template => "user_saved_plan_templates/my_index" })
+  end
+
   def show
     the_id = params.fetch("path_id")
 

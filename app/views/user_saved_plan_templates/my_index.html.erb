@@ -1,0 +1,13 @@
+<h1>My Saved Plans</h1>
+
+<ul>
+  <% @list_of_user_saved_plans.each do |a_user_saved_plan| %>
+    <li>
+      <a href="/user_saved_plans/<%= a_user_saved_plan.id %>">
+        Saved Plan <%= a_user_saved_plan.id %>
+      </a>
+    </li>
+  <% end %>
+</ul>
+
+<p><a href="/">Back to Dashboard</a></p>

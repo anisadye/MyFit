@@ -1,0 +1,13 @@
+<h1>My Workout Logs</h1>
+
+<ul>
+  <% @list_of_workout_logs.each do |a_workout_log| %>
+    <li>
+      <a href="/workout_logs/<%= a_workout_log.id %>">
+        Workout Log <%= a_workout_log.id %>
+      </a>
+    </li>
+  <% end %>
+</ul>
+
+<p><a href="/">Back to Dashboard</a></p>

@@ -7,6 +7,16 @@ class WorkoutLogsController < ApplicationController
     render({ :template => "workout_log_templates/index" })
   end
 
+  def my_index
+    the_user_id = current_user.id
+
+    matching_workout_logs = WorkoutLog.where({ :user_id => the_user_id })
+
+    @list_of_workout_logs = matching_workout_logs.order({ :created_at => :desc })
+    
+    render({ :template => "workout_log_templates/my_index" })
+  end 
+
   def show
     the_id = params.fetch("path_id")
 
