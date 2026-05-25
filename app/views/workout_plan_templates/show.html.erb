@@ -1,5 +1,5 @@
-<h1>
-  Workout plan #<%= @the_workout_plan.id %> details
+<!--<h1>
+  Workout plan #<%#= @the_workout_plan.id %> details
 </h1>
 
 <article>
@@ -10,7 +10,7 @@
   </div>
 
   <div>
-    <a href="/delete_workout_plan/<%= @the_workout_plan.id %>">
+    <a href="/delete_workout_plan/<%#= @the_workout_plan.id %>">
       Delete workout plan
     </a>
   </div>
@@ -19,108 +19,100 @@
       Title
     </dt>
     <dd>
-      <%= @the_workout_plan.title %>
-    </dd>
+      <%#= @the_workout_plan.title %>-->
+<!--    </dd>
 
     <dt>
       Difficulty
     </dt>
     <dd>
-      <%= @the_workout_plan.difficulty %>
-    </dd>
+      <%#= @the_workout_plan.difficulty %>-->
+<!--    </dd>
 
     <dt>
       Description
     </dt>
     <dd>
-      <%= @the_workout_plan.description %>
-    </dd>
+      <%#= @the_workout_plan.description %>-->
+<!--    </dd>
 
     <dt>
       Estimated duration min
     </dt>
     <dd>
-      <%= @the_workout_plan.estimated_duration_min %>
-    </dd>
+      <%#= @the_workout_plan.estimated_duration_min %>-->
+<!--    </dd>
 
     <dt>
       Is public
     </dt>
     <dd>
-      <%= @the_workout_plan.is_public %>
-    </dd>
+      <%#= @the_workout_plan.is_public %>-->
+<!--    </dd>
 
     <dt>
       Created at
     </dt>
     <dd>
-      <%= time_ago_in_words(@the_workout_plan.created_at) %> ago
-    </dd>
+      <%#= time_ago_in_words(@the_workout_plan.created_at) %> ago-->
+<!--    </dd>
 
     <dt>
       Updated at
     </dt>
     <dd>
-      <%= time_ago_in_words(@the_workout_plan.updated_at) %> ago
-    </dd>
+      <%#= time_ago_in_words(@the_workout_plan.updated_at) %> ago-->
+<!--    </dd>
   </dl>
-</article>
+</article>-->
+
+<h1>Workout Plan Details</h1>
+
+<p>
+  <a href="/workout_plans">Back to Workout Plans</a>
+</p>
+
+<% if current_user != nil %>
+  <% matching_user_saved_plans = UserSavedPlan.where({ :user_id => current_user.id, :workout_plan_id => @the_workout_plan.id }) %>
+  <% the_user_saved_plan = matching_user_saved_plans.at(0) %>
+
+  <% if the_user_saved_plan == nil %>
+    <form action="/save_workout_plan/<%= @the_workout_plan.id %>" method="post">
+      <button type="submit">Save this workout plan</button>
+    </form>
+  <% else %>
+    <form action="/unsave_workout_plan/<%= @the_workout_plan.id %>" method="post">
+      <button type="submit">Unsave this workout plan</button>
+    </form>
+  <% end %>
+<% end %>
+
+<h2>Exercises in this plan</h2>
+
+<ul>
+  <% @list_of_plan_exercises.each do |a_plan_exercise| %>
+    <% matching_exercises = Exercise.where({ :id => a_plan_exercise.exercise_id }) %>
+    <% the_exercise = matching_exercises.at(0) %>
+
+    <li>
+      <strong>Exercise:</strong>
+      <%= the_exercise.name %><br>
+
+      <strong>Sets:</strong>
+      <%= a_plan_exercise.sets %><br>
+
+      <strong>Reps:</strong>
+      <%= a_plan_exercise.reps %><br>
+
+      <strong>Day:</strong>
+      <%= a_plan_exercise.day_offset %><br>
+
+      <strong>Order:</strong>
+      <%= a_plan_exercise.order_within_workout %>
+    </li>
+  <% end %>
+</ul>
 
 <hr>
-
-
-<article>
-  <header>
-    <h2>
-      Edit workout plan
-    </h2>
-  </header>
-
-  <form action="/modify_workout_plan/<%= @the_workout_plan.id %>"  method="post" >
-    <div>
-      <label for="title_box">
-        Title
-      </label>
-
-      <input type="text" id="title_box" name="query_title" value="<%= @the_workout_plan.title %>">
-    </div>
-
-    <div>
-      <label for="difficulty_box">
-        Difficulty
-      </label>
-
-      <input type="text" id="difficulty_box" name="query_difficulty" value="<%= @the_workout_plan.difficulty %>">
-    </div>
-
-    <div>
-      <label for="description_box">
-        Description
-      </label>
-
-      <input type="text" id="description_box" name="query_description" value="<%= @the_workout_plan.description %>">
-    </div>
-
-    <div>
-      <label for="estimated_duration_min_box">
-        Estimated duration min
-      </label>
-
-      <input type="text" id="estimated_duration_min_box" name="query_estimated_duration_min" value="<%= @the_workout_plan.estimated_duration_min %>">
-    </div>
-
-    <div>
-      <label for="is_public_box">
-        Is public
-      </label>
-
-      <input type="text" id="is_public_box" name="query_is_public" value="<%= @the_workout_plan.is_public %>">
-    </div>
-
-    <button type="submit">
-      Update workout plan
-    </button>
-  </form>
-</article>
 
 <hr>

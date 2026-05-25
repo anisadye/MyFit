@@ -7,12 +7,24 @@ class WorkoutPlansController < ApplicationController
     render({ :template => "workout_plan_templates/index" })
   end
 
+  # def show
+  #   the_id = params.fetch("path_id")
+
+  #   matching_workout_plans = WorkoutPlan.where({ :id => the_id })
+
+  #   @the_workout_plan = matching_workout_plans.at(0)
+
+  #   render({ :template => "workout_plan_templates/show" })
+  # end
+
   def show
     the_id = params.fetch("path_id")
 
     matching_workout_plans = WorkoutPlan.where({ :id => the_id })
-
     @the_workout_plan = matching_workout_plans.at(0)
+
+    matching_plan_exercises = PlanExercise.where({ :workout_plan_id => the_id })
+    @list_of_plan_exercises = matching_plan_exercises.order({ :day_offset => :asc, :order_within_workout => :asc })
 
     render({ :template => "workout_plan_templates/show" })
   end
