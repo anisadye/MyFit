@@ -15,8 +15,8 @@
     <label for="exercise_id_box">Exercise</label>
     <select id="exercise_id_box" name="query_exercise_id">
       <% @list_of_exercises.each do |an_exercise| %>
-        <option value="<%= an_exercise.id %>" data-fitness-targeted="<%= an_exercise.fitness_targeted %>">
-          <%= an_exercise.title %>
+        <option value="<%= an_exercise.id %>" data-fitness-targeted="<%= an_exercise.muscle_group %>">
+          <%= an_exercise.name %>
         </option>
       <% end %>
     </select>
