@@ -1,0 +1,39 @@
+<h1>Add a New Exercise</h1>
+
+<form action="/insert_exercise" method="post">
+  <div>
+    <label for="title_box">Title</label>
+    <input type="text" id="title_box" name="query_title">
+  </div>
+
+  <div>
+    <label for="fitness_targeted_box">Fitness targeted</label>
+    <input type="text" id="fitness_targeted_box" name="query_fitness_targeted">
+  </div>
+
+  <div>
+    <label for="equipment_box">Equipment</label>
+    <input type="text" id="equipment_box" name="query_equipment">
+  </div>
+
+  <div>
+    <label for="difficulty_box">Difficulty</label>
+    <select id="difficulty_box" name="query_difficulty">
+      <option value="Easy">Easy</option>
+      <option value="Intermediate">Intermediate</option>
+      <option value="Difficult">Difficult</option>
+      <option value="Varies">Varies</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="instructions_box">Instructions</label>
+    <textarea id="instructions_box" name="query_instructions"></textarea>
+  </div>
+
+  <button type="submit">Create exercise</button>
+</form>
+
+<p>
+  <a href="/exercises">Back to Exercises</a>
+</p>

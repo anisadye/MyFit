@@ -11,52 +11,62 @@ class ExercisesController < ApplicationController
     the_id = params.fetch("path_id")
 
     matching_exercises = Exercise.where({ :id => the_id })
-
     @the_exercise = matching_exercises.at(0)
 
     render({ :template => "exercise_templates/show" })
   end
 
-  def create
+  def new_form
+    render({ :template => "exercise_templates/new_form" })
+  end
+
+  def create_row
     the_exercise = Exercise.new
-    the_exercise.name = params.fetch("query_name")
-    the_exercise.muscle_group = params.fetch("query_muscle_group")
+    the_exercise.title = params.fetch("query_title")
+    the_exercise.fitness_targeted = params.fetch("query_fitness_targeted")
     the_exercise.equipment = params.fetch("query_equipment")
     the_exercise.difficulty = params.fetch("query_difficulty")
     the_exercise.instructions = params.fetch("query_instructions")
 
-    if the_exercise.valid?
-      the_exercise.save
-      redirect_to("/exercises", { :notice => "Exercise created successfully." })
-    else
-      redirect_to("/exercises", { :alert => the_exercise.errors.full_messages.to_sentence })
-    end
+    the_exercise.save
+
+    redirect_to("/exercises")
   end
 
-  def update
+  def edit_form
     the_id = params.fetch("path_id")
-    the_exercise = Exercise.where({ :id => the_id }).at(0)
 
-    the_exercise.name = params.fetch("query_name")
-    the_exercise.muscle_group = params.fetch("query_muscle_group")
+    matching_exercises = Exercise.where({ :id => the_id })
+    @the_exercise = matching_exercises.at(0)
+
+    render({ :template => "exercise_templates/edit_form" })
+  end
+
+  def update_row
+    the_id = params.fetch("path_id")
+
+    matching_exercises = Exercise.where({ :id => the_id })
+    the_exercise = matching_exercises.at(0)
+
+    the_exercise.title = params.fetch("query_title")
+    the_exercise.fitness_targeted = params.fetch("query_fitness_targeted")
     the_exercise.equipment = params.fetch("query_equipment")
     the_exercise.difficulty = params.fetch("query_difficulty")
     the_exercise.instructions = params.fetch("query_instructions")
 
-    if the_exercise.valid?
-      the_exercise.save
-      redirect_to("/exercises/#{the_exercise.id}", { :notice => "Exercise updated successfully." } )
-    else
-      redirect_to("/exercises/#{the_exercise.id}", { :alert => the_exercise.errors.full_messages.to_sentence })
-    end
+    the_exercise.save
+
+    redirect_to("/exercises/#{the_exercise.id}")
   end
 
-  def destroy
+  def destroy_row
     the_id = params.fetch("path_id")
-    the_exercise = Exercise.where({ :id => the_id }).at(0)
+
+    matching_exercises = Exercise.where({ :id => the_id })
+    the_exercise = matching_exercises.at(0)
 
     the_exercise.destroy
 
-    redirect_to("/exercises", { :notice => "Exercise deleted successfully." } )
+    redirect_to("/exercises")
   end
 end

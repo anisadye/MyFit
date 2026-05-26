@@ -1,126 +1,35 @@
-<h1>
-  Exercise #<%= @the_exercise.id %> details
-</h1>
+<h1><%= @the_exercise.title %></h1>
 
-<article>
-  <div>
-    <a href="/exercises">
-      Go back
-    </a>
-  </div>
+<p>
+  <strong>Fitness targeted:</strong>
+  <%= @the_exercise.fitness_targeted %>
+</p>
 
-  <div>
-    <a href="/delete_exercise/<%= @the_exercise.id %>">
-      Delete exercise
-    </a>
-  </div>
-  <dl>
-    <dt>
-      Name
-    </dt>
-    <dd>
-      <%= @the_exercise.name %>
-    </dd>
+<p>
+  <strong>Equipment:</strong>
+  <%= @the_exercise.equipment %>
+</p>
 
-    <dt>
-      Muscle group
-    </dt>
-    <dd>
-      <%= @the_exercise.muscle_group %>
-    </dd>
+<p>
+  <strong>Difficulty:</strong>
+  <%= @the_exercise.difficulty %>
+</p>
 
-    <dt>
-      Equipment
-    </dt>
-    <dd>
-      <%= @the_exercise.equipment %>
-    </dd>
+<p>
+  <strong>Instructions:</strong>
+  <%= @the_exercise.instructions %>
+</p>
 
-    <dt>
-      Difficulty
-    </dt>
-    <dd>
-      <%= @the_exercise.difficulty %>
-    </dd>
+<p>
+  <a href="/exercises">Back to Exercises</a>
+</p>
 
-    <dt>
-      Instructions
-    </dt>
-    <dd>
-      <%= @the_exercise.instructions %>
-    </dd>
+<p>
+  <a href="/exercises/<%= @the_exercise.id %>/edit">Edit this exercise</a>
+</p>
 
-    <dt>
-      Created at
-    </dt>
-    <dd>
-      <%= time_ago_in_words(@the_exercise.created_at) %> ago
-    </dd>
-
-    <dt>
-      Updated at
-    </dt>
-    <dd>
-      <%= time_ago_in_words(@the_exercise.updated_at) %> ago
-    </dd>
-  </dl>
-</article>
-
-<hr>
-
-
-<article>
-  <header>
-    <h2>
-      Edit exercise
-    </h2>
-  </header>
-
-  <form action="/modify_exercise/<%= @the_exercise.id %>"  method="post" >
-    <div>
-      <label for="name_box">
-        Name
-      </label>
-
-      <input type="text" id="name_box" name="query_name" value="<%= @the_exercise.name %>">
-    </div>
-
-    <div>
-      <label for="muscle_group_box">
-        Muscle group
-      </label>
-
-      <input type="text" id="muscle_group_box" name="query_muscle_group" value="<%= @the_exercise.muscle_group %>">
-    </div>
-
-    <div>
-      <label for="equipment_box">
-        Equipment
-      </label>
-
-      <input type="text" id="equipment_box" name="query_equipment" value="<%= @the_exercise.equipment %>">
-    </div>
-
-    <div>
-      <label for="difficulty_box">
-        Difficulty
-      </label>
-
-      <input type="text" id="difficulty_box" name="query_difficulty" value="<%= @the_exercise.difficulty %>">
-    </div>
-
-    <div>
-      <label for="instructions_box">
-        Instructions
-      </label>
-
-      <input type="text" id="instructions_box" name="query_instructions" value="<%= @the_exercise.instructions %>">
-    </div>
-
-    <button type="submit">
-      Update exercise
-    </button>
-  </form>
-</article>
+<p>
+  <a href="/delete_exercise/<%= @the_exercise.id %>">Delete this exercise</a>
+</p>
 
 <hr>

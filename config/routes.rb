@@ -88,6 +88,8 @@ Rails.application.routes.draw do
 
   # CREATE
   post("/insert_exercise", { :controller => "exercises", :action => "create" })
+  get("/new_exercise", { :controller => "exercises", :action => "new_form" })
+  post("/insert_exercise", { :controller => "exercises", :action => "create_row" })
 
   # READ
   get("/exercises", { :controller => "exercises", :action => "index" })
@@ -96,10 +98,12 @@ Rails.application.routes.draw do
 
   # UPDATE
 
-  post("/modify_exercise/:path_id", { :controller => "exercises", :action => "update" })
+  get("/exercises/:path_id/edit", { :controller => "exercises", :action => "edit_form" })
+  post("/modify_exercise/:path_id", { :controller => "exercises", :action => "update_row" })
 
   # DELETE
-  get("/delete_exercise/:path_id", { :controller => "exercises", :action => "destroy" })
+  get("/delete_exercise/:path_id", { :controller => "exercises", :action => "destroy_row" })
+
 
   #------------------------------
 
