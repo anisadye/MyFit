@@ -1,0 +1,18 @@
+<h1>My Workout Log Exercises</h1>
+
+<p>
+  <a href="/new_workout_log_exercise">Log a new exercise</a>
+</p>
+
+<ul>
+  <% @list_of_workout_log_exercises.each do |a_workout_log_exercise| %>
+    <% matching_exercises = Exercise.where({ :id => a_workout_log_exercise.exercise_id }) %>
+    <% the_exercise = matching_exercises.at(0) %>
+
+    <li>
+      <a href="/workout_log_exercises/<%= a_workout_log_exercise.id %>">
+        <%= the_exercise.title %> - Day <%= a_workout_log_exercise.log_day %>
+      </a>
+    </li>
+  <% end %>
+</ul>

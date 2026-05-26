@@ -1,0 +1,92 @@
+<h1>Edit Workout Log Exercise</h1>
+
+<form action="/modify_workout_log_exercise/<%= @the_workout_log_exercise.id %>" method="post">
+  <div>
+    <label for="workout_log_id_box">Workout Log</label>
+    <select id="workout_log_id_box" name="query_workout_log_id">
+      <% @list_of_workout_logs.each do |a_workout_log| %>
+        <option value="<%= a_workout_log.id %>" <%= "selected" if @the_workout_log_exercise.workout_log_id == a_workout_log.id %>>
+          Workout Log #<%= a_workout_log.id %>
+        </option>
+      <% end %>
+    </select>
+  </div>
+
+  <div>
+    <label for="log_day_box">Log day</label>
+    <input type="number" id="log_day_box" name="query_log_day" value="<%= @the_workout_log_exercise.log_day %>">
+  </div>
+
+  <div>
+    <label for="exercise_id_box">Exercise</label>
+    <select id="exercise_id_box" name="query_exercise_id">
+      <% @list_of_exercises.each do |an_exercise| %>
+        <option value="<%= an_exercise.id %>" data-fitness-targeted="<%= an_exercise.fitness_targeted %>" <%= "selected" if @the_workout_log_exercise.exercise_id == an_exercise.id %>>
+          <%= an_exercise.title %>
+        </option>
+      <% end %>
+    </select>
+  </div>
+
+  <div id="weight_fields">
+    <div>
+      <label for="weight_used_box">Weight used</label>
+      <input type="text" id="weight_used_box" name="query_weight_used" value="<%= @the_workout_log_exercise.weight_used %>">
+    </div>
+
+    <div>
+      <label for="reps_box">Reps</label>
+      <input type="number" id="reps_box" name="query_reps" value="<%= @the_workout_log_exercise.reps %>">
+    </div>
+
+    <div>
+      <label for="sets_box">Sets</label>
+      <input type="number" id="sets_box" name="query_sets" value="<%= @the_workout_log_exercise.sets %>">
+    </div>
+  </div>
+
+  <div id="cardio_fields">
+    <div>
+      <label for="distance_box">Distance</label>
+      <input type="text" id="distance_box" name="query_distance" value="<%= @the_workout_log_exercise.distance %>">
+    </div>
+
+    <div>
+      <label for="speed_box">Speed</label>
+      <input type="text" id="speed_box" name="query_speed" value="<%= @the_workout_log_exercise.speed %>">
+    </div>
+
+    <div>
+      <label for="calories_burned_box">Calories burned</label>
+      <input type="number" id="calories_burned_box" name="query_calories_burned" value="<%= @the_workout_log_exercise.calories_burned %>">
+    </div>
+  </div>
+
+  <button type="submit">Update workout log exercise</button>
+</form>
+
+<p>
+  <a href="/workout_log_exercises/<%= @the_workout_log_exercise.id %>">Back to log entry</a>
+</p>
+
+<script>
+  function toggleExerciseFields() {
+    var selectTag = document.getElementById("exercise_id_box");
+    var selectedOption = selectTag.options[selectTag.selectedIndex];
+    var fitnessTargeted = selectedOption.getAttribute("data-fitness-targeted");
+
+    var weightFields = document.getElementById("weight_fields");
+    var cardioFields = document.getElementById("cardio_fields");
+
+    if (fitnessTargeted === "Cardio") {
+      weightFields.style.display = "none";
+      cardioFields.style.display = "block";
+    } else {
+      weightFields.style.display = "block";
+      cardioFields.style.display = "none";
+    }
+  }
+
+  document.getElementById("exercise_id_box").addEventListener("change", toggleExerciseFields);
+  toggleExerciseFields();
+</script>

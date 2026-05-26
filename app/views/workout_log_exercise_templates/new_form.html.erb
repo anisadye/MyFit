@@ -1,0 +1,88 @@
+<h1>Log a Workout Exercise</h1>
+
+<form action="/insert_workout_log_exercise" method="post">
+  <div>
+    <label for="workout_log_id_box">Workout Log</label>
+    <select id="workout_log_id_box" name="query_workout_log_id">
+      <% @list_of_workout_logs.each do |a_workout_log| %>
+        <option value="<%= a_workout_log.id %>">
+          Workout Log #<%= a_workout_log.id %>
+        </option>
+      <% end %>
+    </select>
+  </div>
+
+  <div>
+    <label for="log_day_box">Log day</label>
+    <input type="number" id="log_day_box" name="query_log_day">
+  </div>
+
+  <div>
+    <label for="exercise_id_box">Exercise</label>
+    <select id="exercise_id_box" name="query_exercise_id">
+      <% @list_of_exercises.each do |an_exercise| %>
+        <option value="<%= an_exercise.id %>" data-fitness-targeted="<%= an_exercise.fitness_targeted %>">
+          <%= an_exercise.title %>
+        </option>
+      <% end %>
+    </select>
+  </div>
+
+  <div id="weight_fields">
+    <div>
+      <label for="weight_used_box">Weight used</label>
+      <input type="text" id="weight_used_box" name="query_weight_used">
+    </div>
+
+    <div>
+      <label for="reps_box">Reps</label>
+      <input type="number" id="reps_box" name="query_reps">
+    </div>
+
+    <div>
+      <label for="sets_box">Sets</label>
+      <input type="number" id="sets_box" name="query_sets">
+    </div>
+  </div>
+
+  <div id="cardio_fields">
+    <div>
+      <label for="distance_box">Distance</label>
+      <input type="text" id="distance_box" name="query_distance">
+    </div>
+
+    <div>
+      <label for="speed_box">Speed</label>
+      <input type="text" id="speed_box" name="query_speed">
+    </div>
+
+    <div>
+      <label for="calories_burned_box">Calories burned</label>
+      <input type="number" id="calories_burned_box" name="query_calories_burned">
+    </div>
+  </div>
+
+  <button type="submit">Create workout log exercise</button>
+</form>
+
+<script>
+  function toggleExerciseFields() {
+    var selectTag = document.getElementById("exercise_id_box");
+    var selectedOption = selectTag.options[selectTag.selectedIndex];
+    var fitnessTargeted = selectedOption.getAttribute("data-fitness-targeted");
+
+    var weightFields = document.getElementById("weight_fields");
+    var cardioFields = document.getElementById("cardio_fields");
+
+    if (fitnessTargeted === "Cardio") {
+      weightFields.style.display = "none";
+      cardioFields.style.display = "block";
+    } else {
+      weightFields.style.display = "block";
+      cardioFields.style.display = "none";
+    }
+  }
+
+  document.getElementById("exercise_id_box").addEventListener("change", toggleExerciseFields);
+  toggleExerciseFields();
+</script>

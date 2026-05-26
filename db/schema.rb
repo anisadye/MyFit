@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_05_26_185033) do
+ActiveRecord::Schema[8.0].define(version: 2026_05_26_190948) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -226,6 +226,11 @@ ActiveRecord::Schema[8.0].define(version: 2026_05_26_185033) do
     t.boolean "completed"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "log_day"
+    t.decimal "weight_used"
+    t.decimal "distance"
+    t.decimal "speed"
+    t.integer "calories_burned"
   end
 
   create_table "workout_logs", force: :cascade do |t|

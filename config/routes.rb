@@ -49,7 +49,9 @@ Rails.application.routes.draw do
   # Routes for the Workout log exercise resource:
 
   # CREATE
-  post("/insert_workout_log_exercise", { :controller => "workout_log_exercises", :action => "create" })
+  get("/my_workout_log_exercises", { :controller => "workout_log_exercises", :action => "my_index" })
+  get("/new_workout_log_exercise", { :controller => "workout_log_exercises", :action => "new_form" })
+  post("/insert_workout_log_exercise", { :controller => "workout_log_exercises", :action => "create_row" })
 
   # READ
   get("/workout_log_exercises", { :controller => "workout_log_exercises", :action => "index" })
@@ -58,10 +60,15 @@ Rails.application.routes.draw do
 
   # UPDATE
 
-  post("/modify_workout_log_exercise/:path_id", { :controller => "workout_log_exercises", :action => "update" })
+  post("/modify_workout_log_exercise/:path_id", { :controller => "workout_log_exercises", :action => "update_row" })
+  get("/workout_log_exercises/:path_id/edit", { :controller => "workout_log_exercises", :action => "edit_form" })
 
   # DELETE
-  get("/delete_workout_log_exercise/:path_id", { :controller => "workout_log_exercises", :action => "destroy" })
+  get("/delete_workout_log_exercise/:path_id", { :controller => "workout_log_exercises", :action => "destroy_row" })
+
+
+
+
 
   #------------------------------
 

@@ -1,141 +1,47 @@
-<h1>
-  Workout log exercise #<%= @the_workout_log_exercise.id %> details
-</h1>
+<% matching_exercises = Exercise.where({ :id => @the_workout_log_exercise.exercise_id }) %>
+<% the_exercise = matching_exercises.at(0) %>
 
-<article>
-  <div>
-    <a href="/workout_log_exercises">
-      Go back
-    </a>
-  </div>
+<h1><%= the_exercise.title %></h1>
 
-  <div>
-    <a href="/delete_workout_log_exercise/<%= @the_workout_log_exercise.id %>">
-      Delete workout log exercise
-    </a>
-  </div>
-  <dl>
-    <dt>
-      Workout log
-    </dt>
-    <dd>
-      <%= @the_workout_log_exercise.workout_log_id %>
-    </dd>
+<p>
+  <strong>Log day:</strong>
+  <%= @the_workout_log_exercise.log_day %>
+</p>
 
-    <dt>
-      Exercise
-    </dt>
-    <dd>
-      <%= @the_workout_log_exercise.exercise_id %>
-    </dd>
+<p>
+  <strong>Weight used:</strong>
+  <%= @the_workout_log_exercise.weight_used %>
+</p>
 
-    <dt>
-      Weight used lbs
-    </dt>
-    <dd>
-      <%= @the_workout_log_exercise.weight_used_lbs %>
-    </dd>
+<p>
+  <strong>Reps:</strong>
+  <%= @the_workout_log_exercise.reps %>
+</p>
 
-    <dt>
-      Reps
-    </dt>
-    <dd>
-      <%= @the_workout_log_exercise.reps %>
-    </dd>
+<p>
+  <strong>Sets:</strong>
+  <%= @the_workout_log_exercise.sets %>
+</p>
 
-    <dt>
-      Sets
-    </dt>
-    <dd>
-      <%= @the_workout_log_exercise.sets %>
-    </dd>
+<p>
+  <strong>Distance:</strong>
+  <%= @the_workout_log_exercise.distance %>
+</p>
 
-    <dt>
-      Completed
-    </dt>
-    <dd>
-      <%= @the_workout_log_exercise.completed %>
-    </dd>
+<p>
+  <strong>Speed:</strong>
+  <%= @the_workout_log_exercise.speed %>
+</p>
 
-    <dt>
-      Created at
-    </dt>
-    <dd>
-      <%= time_ago_in_words(@the_workout_log_exercise.created_at) %> ago
-    </dd>
+<p>
+  <strong>Calories burned:</strong>
+  <%= @the_workout_log_exercise.calories_burned %>
+</p>
 
-    <dt>
-      Updated at
-    </dt>
-    <dd>
-      <%= time_ago_in_words(@the_workout_log_exercise.updated_at) %> ago
-    </dd>
-  </dl>
-</article>
+<p>
+  <a href="/my_workout_log_exercises">Back to Workout Log Exercises</a>
+</p>
 
-<hr>
-
-
-<article>
-  <header>
-    <h2>
-      Edit workout log exercise
-    </h2>
-  </header>
-
-  <form action="/modify_workout_log_exercise/<%= @the_workout_log_exercise.id %>"  method="post" >
-    <div>
-      <label for="workout_log_id_box">
-        Workout log
-      </label>
-
-      <input type="text" id="workout_log_id_box" name="query_workout_log_id" value="<%= @the_workout_log_exercise.workout_log_id %>">
-    </div>
-
-    <div>
-      <label for="exercise_id_box">
-        Exercise
-      </label>
-
-      <input type="text" id="exercise_id_box" name="query_exercise_id" value="<%= @the_workout_log_exercise.exercise_id %>">
-    </div>
-
-    <div>
-      <label for="weight_used_lbs_box">
-        Weight used lbs
-      </label>
-
-      <input type="text" id="weight_used_lbs_box" name="query_weight_used_lbs" value="<%= @the_workout_log_exercise.weight_used_lbs %>">
-    </div>
-
-    <div>
-      <label for="reps_box">
-        Reps
-      </label>
-
-      <input type="text" id="reps_box" name="query_reps" value="<%= @the_workout_log_exercise.reps %>">
-    </div>
-
-    <div>
-      <label for="sets_box">
-        Sets
-      </label>
-
-      <input type="text" id="sets_box" name="query_sets" value="<%= @the_workout_log_exercise.sets %>">
-    </div>
-
-    <div>
-      <label for="completed_box">
-        Completed
-      </label>
-
-      <input type="text" id="completed_box" name="query_completed" value="<%= @the_workout_log_exercise.completed %>">
-    </div>
-
-    <button type="submit">
-      Update workout log exercise
-    </button>
-  </form>
-</article>
-
-<hr>
+<p>
+  <a href="/delete_workout_log_exercise/<%= @the_workout_log_exercise.id %>">Delete this log entry</a>
+</p>
