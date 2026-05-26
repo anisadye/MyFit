@@ -8,6 +8,7 @@
 #  estimated_duration_min :integer
 #  is_public              :boolean
 #  title                  :string
+#  total_days             :integer
 #  created_at             :datetime         not null
 #  updated_at             :datetime         not null
 #

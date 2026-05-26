@@ -1,118 +1,86 @@
-<!--<h1>
-  Workout plan #<%#= @the_workout_plan.id %> details
-</h1>
+<h1><%= @the_workout_plan.title %></h1>
 
-<article>
-  <div>
-    <a href="/workout_plans">
-      Go back
-    </a>
-  </div>
+<p>
+  <strong>Difficulty:</strong>
+  <%= @the_workout_plan.difficulty %>
+</p>
 
-  <div>
-    <a href="/delete_workout_plan/<%#= @the_workout_plan.id %>">
-      Delete workout plan
-    </a>
-  </div>
-  <dl>
-    <dt>
-      Title
-    </dt>
-    <dd>
-      <%#= @the_workout_plan.title %>-->
-<!--    </dd>
+<p>
+  <strong>Duration per day:</strong>
+  <%= @the_workout_plan.estimated_duration_min %>
+</p>
 
-    <dt>
-      Difficulty
-    </dt>
-    <dd>
-      <%#= @the_workout_plan.difficulty %>-->
-<!--    </dd>
-
-    <dt>
-      Description
-    </dt>
-    <dd>
-      <%#= @the_workout_plan.description %>-->
-<!--    </dd>
-
-    <dt>
-      Estimated duration min
-    </dt>
-    <dd>
-      <%#= @the_workout_plan.estimated_duration_min %>-->
-<!--    </dd>
-
-    <dt>
-      Is public
-    </dt>
-    <dd>
-      <%#= @the_workout_plan.is_public %>-->
-<!--    </dd>
-
-    <dt>
-      Created at
-    </dt>
-    <dd>
-      <%#= time_ago_in_words(@the_workout_plan.created_at) %> ago-->
-<!--    </dd>
-
-    <dt>
-      Updated at
-    </dt>
-    <dd>
-      <%#= time_ago_in_words(@the_workout_plan.updated_at) %> ago-->
-<!--    </dd>
-  </dl>
-</article>-->
-
-<h1>Workout Plan Details</h1>
+<p>
+  <strong>Total days:</strong>
+  <%= @the_workout_plan.total_days %>
+</p>
 
 <p>
   <a href="/workout_plans">Back to Workout Plans</a>
 </p>
 
 <% if current_user != nil %>
-  <% matching_user_saved_plans = UserSavedPlan.where({ :user_id => current_user.id, :workout_plan_id => @the_workout_plan.id }) %>
+  <% matching_user_saved_plans = UserSavedPlan.where({
+    :user_id => current_user.id,
+    :workout_plan_id => @the_workout_plan.id
+  }) %>
+
   <% the_user_saved_plan = matching_user_saved_plans.at(0) %>
 
   <% if the_user_saved_plan == nil %>
     <form action="/save_workout_plan/<%= @the_workout_plan.id %>" method="post">
-      <button type="submit">Save this workout plan</button>
+      <button type="submit">Save</button>
     </form>
   <% else %>
     <form action="/unsave_workout_plan/<%= @the_workout_plan.id %>" method="post">
-      <button type="submit">Unsave this workout plan</button>
+      <button type="submit">Unsave</button>
     </form>
   <% end %>
 <% end %>
 
-<h2>Exercises in this plan</h2>
+<hr>
 
-<ul>
-  <% @list_of_plan_exercises.each do |a_plan_exercise| %>
-    <% matching_exercises = Exercise.where({ :id => a_plan_exercise.exercise_id }) %>
-    <% the_exercise = matching_exercises.at(0) %>
+<h2>Workout Details</h2>
 
-    <li>
-      <strong>Exercise:</strong>
-      <%= the_exercise.name %><br>
+<% @the_workout_plan.total_days.times do |day_number| %>
+  <article>
+    <header>
+      <h3>Day <%= day_number + 1 %></h3>
+    </header>
 
-      <strong>Sets:</strong>
-      <%= a_plan_exercise.sets %><br>
+    <ul>
+      <% @list_of_plan_exercises.each do |a_plan_exercise| %>
+        <% if a_plan_exercise.day_offset == day_number %>
+          <% matching_exercises = Exercise.where({ :id => a_plan_exercise.exercise_id }) %>
+          <% the_exercise = matching_exercises.at(0) %>
 
-      <strong>Reps:</strong>
-      <%= a_plan_exercise.reps %><br>
+          <li>
+            <p>
+              <strong>Exercise:</strong>
+              <%= the_exercise.name %>
+            </p>
 
-      <strong>Day:</strong>
-      <%= a_plan_exercise.day_offset %><br>
+            <p>
+              <strong>Sets:</strong>
+              <%= a_plan_exercise.sets %>
+            </p>
 
-      <strong>Order:</strong>
-      <%= a_plan_exercise.order_within_workout %>
-    </li>
-  <% end %>
-</ul>
+            <p>
+              <strong>Reps:</strong>
+              <%= a_plan_exercise.reps %>
+            </p>
+
+            <p>
+              <strong>Order within workout day:</strong>
+              <%= a_plan_exercise.order_within_workout %>
+            </p>
+          </li>
+        <% end %>
+      <% end %>
+    </ul>
+  </article>
+<% end %>
 
 <hr>
 
-<hr>
+<p><a href="/">Back to Dashboard</a></p>

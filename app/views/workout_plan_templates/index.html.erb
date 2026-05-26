@@ -1,19 +1,36 @@
-<h1>
-  List of all workout plans
-</h1>
-
-<hr>
+<h1>Workout Plans</h1>
 
 <article>
   <ul>
     <% @list_of_workout_plans.each do |a_workout_plan| %>
       <li>
-        <a href="/workout_plans/<%= a_workout_plan.id %>">
-          <%= a_workout_plan.title %>
-        </a>
+        <h2><%= a_workout_plan.title %></h2>
+
+        <p>
+          <strong>Difficulty:</strong>
+          <%= a_workout_plan.difficulty %>
+        </p>
+
+        <p>
+          <strong>Duration per day:</strong>
+          <%= a_workout_plan.estimated_duration_min %>
+        </p>
+
+        <p>
+          <strong>Total days:</strong>
+          <%= a_workout_plan.total_days %>
+        </p>
+
+        <p>
+          <a href="/workout_plans/<%= a_workout_plan.id %>">More details</a>
+        </p>
 
         <% if current_user != nil %>
-          <% matching_user_saved_plans = UserSavedPlan.where({ :user_id => current_user.id, :workout_plan_id => a_workout_plan.id }) %>
+          <% matching_user_saved_plans = UserSavedPlan.where({
+            :user_id => current_user.id,
+            :workout_plan_id => a_workout_plan.id
+          }) %>
+
           <% the_user_saved_plan = matching_user_saved_plans.at(0) %>
 
           <% if the_user_saved_plan == nil %>

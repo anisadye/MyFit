@@ -139,6 +139,7 @@ Rails.application.routes.draw do
   # DELETE
   get("/delete_workout_plan/:path_id", { :controller => "workout_plans", :action => "destroy" })
 
+
   #------------------------------
 
   # Routes for the User saved plan resource:
