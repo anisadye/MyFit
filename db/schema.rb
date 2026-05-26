@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_05_26_190948) do
+ActiveRecord::Schema[8.0].define(version: 2026_05_26_192744) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -231,6 +231,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_05_26_190948) do
     t.decimal "distance"
     t.decimal "speed"
     t.integer "calories_burned"
+    t.date "logged_on"
   end
 
   create_table "workout_logs", force: :cascade do |t|
@@ -240,6 +241,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_05_26_190948) do
     t.text "notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.date "logged_on"
   end
 
   create_table "workout_plans", force: :cascade do |t|

@@ -1,70 +1,41 @@
-<h1>
-  List of all workout logs
-</h1>
+<h1>My Workout Logs</h1>
 
-<hr>
+<ul>
+  <% @list_of_workout_logs.each do |a_workout_log| %>
+    <% matching_workout_log_exercises = WorkoutLogExercise.where({ :workout_log_id => a_workout_log.id }) %>
 
-<article>
-  <header>
-    <h2>
-      Add a new workout log
-    </h2>
-  </header>
+    <li>
+      <p>
+        <strong>Date:</strong>
+        <%= a_workout_log.logged_on %>
+      </p>
 
-  <form action="/insert_workout_log" method="post">
-    <div>
-      <label for="user_id_box">
-        User
-      </label>
+      <p>
+        <strong>Duration in minutes:</strong>
+        <%= a_workout_log.duration_minutes %>
+      </p>
 
-      <input type="text" id="user_id_box" name="query_user_id">
-    </div>
+      <p>
+        <strong>Notes:</strong>
+        <%= a_workout_log.notes %>
+      </p>
 
-    <div>
-      <label for="day_of_workout_box">
-        Day of workout
-      </label>
+      <p>
+        <strong>Workout log exercises count:</strong>
+        <%= matching_workout_log_exercises.count %>
+      </p>
 
-      <input type="date" id="day_of_workout_box" name="query_day_of_workout">
-    </div>
+      <p>
+        <a href="/workout_logs/<%= a_workout_log.id %>">View log details</a>
+      </p>
 
-    <div>
-      <label for="duration_minutes_box">
-        Duration minutes
-      </label>
+      <p>
+        <a href="/workout_logs/<%= a_workout_log.id %>/edit">Edit duration and notes</a>
+      </p>
 
-      <input type="text" id="duration_minutes_box" name="query_duration_minutes">
-    </div>
-
-    <div>
-      <label for="notes_box">
-        Notes
-      </label>
-
-      <input type="text" id="notes_box" name="query_notes">
-    </div>
-
-    <button type="submit">
-      Create workout log
-    </button>
-  </form>
-
-</article>
-
-<hr>
-
-<article>
-  <ul>
-    <% @list_of_workout_logs.each do |a_workout_log| %>
-      <li>
-        <a href="/workout_logs/<%= a_workout_log.id %>">
-          Workout log #<%= a_workout_log.id %>
-        </a>
-      </li>
-    <% end %>
-  </ul>
-</article>
-
-<hr>
-
-<p><a href="/">Back to Dashboard</a></p>
+      <p>
+        <a href="/delete_workout_log/<%= a_workout_log.id %>">Delete workout log</a>
+      </p>
+    </li>
+  <% end %>
+</ul>

@@ -74,6 +74,8 @@ Rails.application.routes.draw do
 
   # Routes for the Workout log resource:
 
+  get("/my_workout_logs", { :controller => "workout_logs", :action => "my_index" })
+
   # CREATE
   post("/insert_workout_log", { :controller => "workout_logs", :action => "create" })
 
@@ -85,16 +87,20 @@ Rails.application.routes.draw do
   # UPDATE
 
   post("/modify_workout_log/:path_id", { :controller => "workout_logs", :action => "update" })
+  get("/workout_logs/:path_id/edit", { :controller => "workout_logs", :action => "edit_form" })
+  post("/modify_workout_log/:path_id", { :controller => "workout_logs", :action => "update_row" })
 
   # DELETE
-  get("/delete_workout_log/:path_id", { :controller => "workout_logs", :action => "destroy" })
+  get("/delete_workout_log/:path_id", { :controller => "workout_logs", :action => "destroy_row" })
+
+
+
 
   #------------------------------
 
   # Routes for the Exercise resource:
 
   # CREATE
-  post("/insert_exercise", { :controller => "exercises", :action => "create" })
   get("/new_exercise", { :controller => "exercises", :action => "new_form" })
   post("/insert_exercise", { :controller => "exercises", :action => "create_row" })
 

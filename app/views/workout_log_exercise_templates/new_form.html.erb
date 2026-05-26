@@ -2,14 +2,8 @@
 
 <form action="/insert_workout_log_exercise" method="post">
   <div>
-    <label for="workout_log_id_box">Workout Log</label>
-    <select id="workout_log_id_box" name="query_workout_log_id">
-      <% @list_of_workout_logs.each do |a_workout_log| %>
-        <option value="<%= a_workout_log.id %>">
-          Workout Log #<%= a_workout_log.id %>
-        </option>
-      <% end %>
-    </select>
+    <label for="logged_on_box">Date</label>
+    <input type="date" id="logged_on_box" name="query_logged_on">
   </div>
 
   <div>

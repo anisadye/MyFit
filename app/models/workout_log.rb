@@ -5,6 +5,7 @@
 #  id               :bigint           not null, primary key
 #  day_of_workout   :date
 #  duration_minutes :integer
+#  logged_on        :date
 #  notes            :text
 #  created_at       :datetime         not null
 #  updated_at       :datetime         not null

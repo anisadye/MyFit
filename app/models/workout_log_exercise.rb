@@ -7,6 +7,7 @@
 #  completed       :boolean
 #  distance        :decimal(, )
 #  log_day         :integer
+#  logged_on       :date
 #  reps            :integer
 #  sets            :integer
 #  speed           :decimal(, )
