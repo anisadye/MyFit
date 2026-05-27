@@ -1,86 +1,96 @@
-<h1><%= @the_workout_plan.title %></h1>
+<main class="page-shell">
+  <div class="page-topbar">
+    <a class="back-link" href="/">← Back to dashboard</a>
+    <a class="back-link" href="/workout_plans">Back to Workout Plans</a>
+  </div>
 
-<p>
-  <strong>Difficulty:</strong>
-  <%= @the_workout_plan.difficulty %>
-</p>
+  <h1 class="page-title"><%= @the_workout_plan.title %></h1>
+  <p class="page-subtitle">View the full day-by-day structure for this workout plan.</p>
 
-<p>
-  <strong>Duration per day:</strong>
-  <%= @the_workout_plan.estimated_duration_min %>
-</p>
+  <article class="page-card">
+    <div class="meta-stack">
+      <p>
+        <span class="meta-label">Difficulty:</span>
+        <%= @the_workout_plan.difficulty %>
+      </p>
 
-<p>
-  <strong>Total days:</strong>
-  <%= @the_workout_plan.total_days %>
-</p>
+      <p>
+        <span class="meta-label">Duration per day:</span>
+        <%= @the_workout_plan.estimated_duration_min %>
+      </p>
 
-<p>
-  <a href="/workout_plans">Back to Workout Plans</a>
-</p>
+      <p>
+        <span class="meta-label">Total days:</span>
+        <%= @the_workout_plan.total_days %>
+      </p>
+    </div>
 
-<% if current_user != nil %>
-  <% matching_user_saved_plans = UserSavedPlan.where({
-    :user_id => current_user.id,
-    :workout_plan_id => @the_workout_plan.id
-  }) %>
+    <div class="action-row">
+      <% if current_user != nil %>
+        <% matching_user_saved_plans = UserSavedPlan.where({ :user_id => current_user.id, :workout_plan_id => @the_workout_plan.id }) %>
+        <% the_user_saved_plan = matching_user_saved_plans.at(0) %>
 
-  <% the_user_saved_plan = matching_user_saved_plans.at(0) %>
-
-  <% if the_user_saved_plan == nil %>
-    <form action="/save_workout_plan/<%= @the_workout_plan.id %>" method="post">
-      <button type="submit">Save</button>
-    </form>
-  <% else %>
-    <form action="/unsave_workout_plan/<%= @the_workout_plan.id %>" method="post">
-      <button type="submit">Unsave</button>
-    </form>
-  <% end %>
-<% end %>
-
-<hr>
-
-<h2>Workout Details</h2>
-
-<% @the_workout_plan.total_days.times do |day_number| %>
-  <article>
-    <header>
-      <h3>Day <%= day_number + 1 %></h3>
-    </header>
-
-    <ul>
-      <% @list_of_plan_exercises.each do |a_plan_exercise| %>
-        <% if a_plan_exercise.day_offset == day_number %>
-          <% matching_exercises = Exercise.where({ :id => a_plan_exercise.exercise_id }) %>
-          <% the_exercise = matching_exercises.at(0) %>
-
-          <li>
-            <p>
-              <strong>Exercise:</strong>
-              <%= the_exercise.name %>
-            </p>
-
-            <p>
-              <strong>Sets:</strong>
-              <%= a_plan_exercise.sets %>
-            </p>
-
-            <p>
-              <strong>Reps:</strong>
-              <%= a_plan_exercise.reps %>
-            </p>
-
-            <p>
-              <strong>Order within workout day:</strong>
-              <%= a_plan_exercise.order_within_workout %>
-            </p>
-          </li>
+        <% if the_user_saved_plan == nil %>
+          <form action="/save_workout_plan/<%= @the_workout_plan.id %>" method="post">
+            <button class="action-button" type="submit">Save this plan</button>
+          </form>
+        <% else %>
+          <form action="/unsave_workout_plan/<%= @the_workout_plan.id %>" method="post">
+            <button class="action-button" type="submit">Unsave this plan</button>
+          </form>
         <% end %>
       <% end %>
-    </ul>
+    </div>
   </article>
-<% end %>
 
-<hr>
+  <div class="divider-space"></div>
 
-<p><a href="/">Back to Dashboard</a></p>
+  <h2>Workout Details</h2>
+
+  <% if @the_workout_plan.total_days != nil %>
+    <div class="list-stack">
+      <% @the_workout_plan.total_days.times do |day_number| %>
+        <article class="page-card day-block">
+          <h3>Day <%= day_number + 1 %></h3>
+
+          <% day_plan_exercises = [] %>
+          <% @list_of_plan_exercises.each do |a_plan_exercise| %>
+            <% if a_plan_exercise.day_offset == day_number %>
+              <% day_plan_exercises.push(a_plan_exercise) %>
+            <% end %>
+          <% end %>
+
+          <% if day_plan_exercises.count == 0 %>
+            <p>No exercises added for this day yet.</p>
+          <% else %>
+            <div class="list-stack">
+              <% day_plan_exercises.each do |a_plan_exercise| %>
+                <% matching_exercises = Exercise.where({ :id => a_plan_exercise.exercise_id }) %>
+                <% the_exercise = matching_exercises.at(0) %>
+
+                <article class="secondary-card">
+                  <h3><%= the_exercise.name %></h3>
+
+                  <p>
+                    <span class="meta-label">Sets:</span>
+                    <%= a_plan_exercise.sets %>
+                  </p>
+
+                  <p>
+                    <span class="meta-label">Reps:</span>
+                    <%= a_plan_exercise.reps %>
+                  </p>
+
+                  <p>
+                    <span class="meta-label">Order within workout day:</span>
+                    <%= a_plan_exercise.order_within_workout %>
+                  </p>
+                </article>
+              <% end %>
+            </div>
+          <% end %>
+        </article>
+      <% end %>
+    </div>
+  <% end %>
+</main>

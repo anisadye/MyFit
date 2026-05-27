@@ -1,53 +1,52 @@
-<h1>Workout Plans</h1>
+<main class="page-shell">
+  <div class="page-topbar">
+    <a class="back-link" href="/">← Back to dashboard</a>
+  </div>
 
-<article>
-  <ul>
+  <h1 class="page-title">Workout Plans</h1>
+  <p class="page-subtitle">Browse structured programs, save them, and view the daily exercise breakdown.</p>
+
+  <div class="page-grid">
     <% @list_of_workout_plans.each do |a_workout_plan| %>
-      <li>
+      <article class="page-card">
         <h2><%= a_workout_plan.title %></h2>
 
-        <p>
-          <strong>Difficulty:</strong>
-          <%= a_workout_plan.difficulty %>
-        </p>
+        <div class="meta-stack">
+          <p>
+            <span class="meta-label">Difficulty:</span>
+            <%= a_workout_plan.difficulty %>
+          </p>
 
-        <p>
-          <strong>Duration per day:</strong>
-          <%= a_workout_plan.estimated_duration_min %>
-        </p>
+          <p>
+            <span class="meta-label">Duration per day:</span>
+            <%= a_workout_plan.estimated_duration_min %>
+          </p>
 
-        <p>
-          <strong>Total days:</strong>
-          <%= a_workout_plan.total_days %>
-        </p>
+          <p>
+            <span class="meta-label">Total days:</span>
+            <%= a_workout_plan.total_days %>
+          </p>
+        </div>
 
-        <p>
-          <a href="/workout_plans/<%= a_workout_plan.id %>">More details</a>
-        </p>
+        <div class="action-row">
+          <a class="action-link" href="/workout_plans/<%= a_workout_plan.id %>">More details</a>
 
-        <% if current_user != nil %>
-          <% matching_user_saved_plans = UserSavedPlan.where({
-            :user_id => current_user.id,
-            :workout_plan_id => a_workout_plan.id
-          }) %>
+          <% if current_user != nil %>
+            <% matching_user_saved_plans = UserSavedPlan.where({ :user_id => current_user.id, :workout_plan_id => a_workout_plan.id }) %>
+            <% the_user_saved_plan = matching_user_saved_plans.at(0) %>
 
-          <% the_user_saved_plan = matching_user_saved_plans.at(0) %>
-
-          <% if the_user_saved_plan == nil %>
-            <form action="/save_workout_plan/<%= a_workout_plan.id %>" method="post">
-              <button type="submit">Save</button>
-            </form>
-          <% else %>
-            <form action="/unsave_workout_plan/<%= a_workout_plan.id %>" method="post">
-              <button type="submit">Unsave</button>
-            </form>
+            <% if the_user_saved_plan == nil %>
+              <form action="/save_workout_plan/<%= a_workout_plan.id %>" method="post">
+                <button class="action-button" type="submit">Save</button>
+              </form>
+            <% else %>
+              <form action="/unsave_workout_plan/<%= a_workout_plan.id %>" method="post">
+                <button class="action-button" type="submit">Unsave</button>
+              </form>
+            <% end %>
           <% end %>
-        <% end %>
-      </li>
+        </div>
+      </article>
     <% end %>
-  </ul>
-</article>
-
-<hr>
-
-<p><a href="/">Back to Dashboard</a></p>
+  </div>
+</main>

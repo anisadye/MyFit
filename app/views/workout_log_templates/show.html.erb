@@ -1,55 +1,63 @@
-<h1>Workout Log</h1>
+<main class="page-shell">
+  <div class="page-topbar">
+    <a class="back-link" href="/">← Back to dashboard</a>
+    <a class="back-link" href="/my_workout_logs">Back to My Workout Logs</a>
+  </div>
 
-<p>
-  <strong>Date:</strong>
-  <%= @the_workout_log.logged_on %>
-</p>
+  <h1 class="page-title">Workout Log</h1>
+  <p class="page-subtitle">Review the exercises documented for this day.</p>
 
-<p>
-  <strong>Duration in minutes:</strong>
-  <%= @the_workout_log.duration_minutes %>
-</p>
-
-<p>
-  <strong>Notes:</strong>
-  <%= @the_workout_log.notes %>
-</p>
-
-<p>
-  <a href="/workout_logs/<%= @the_workout_log.id %>/edit">Edit duration and notes</a>
-</p>
-
-<p>
-  <a href="/delete_workout_log/<%= @the_workout_log.id %>">Delete workout log</a>
-</p>
-
-<hr>
-
-<h2>Documented Exercises</h2>
-
-<ul>
-  <% @list_of_workout_log_exercises.each do |a_workout_log_exercise| %>
-    <% matching_exercises = Exercise.where({ :id => a_workout_log_exercise.exercise_id }) %>
-    <% the_exercise = matching_exercises.at(0) %>
-
-    <li>
+  <article class="page-card">
+    <div class="meta-stack">
       <p>
-        <strong>Workout log exercise id:</strong>
-        <%= a_workout_log_exercise.id %>
+        <span class="meta-label">Date:</span>
+        <%= @the_workout_log.logged_on %>
       </p>
 
       <p>
-        <strong>Exercise:</strong>
-        <%= the_exercise.title %>
+        <span class="meta-label">Duration in minutes:</span>
+        <%= @the_workout_log.duration_minutes %>
       </p>
 
       <p>
-        <a href="/workout_log_exercises/<%= a_workout_log_exercise.id %>">View logged exercise</a>
+        <span class="meta-label">Notes:</span>
+        <%= @the_workout_log.notes %>
       </p>
-    </li>
+    </div>
+
+    <div class="action-row">
+      <a class="action-link" href="/workout_logs/<%= @the_workout_log.id %>/edit">Edit duration and notes</a>
+      <a class="action-link" href="/delete_workout_log/<%= @the_workout_log.id %>">Delete workout log</a>
+    </div>
+  </article>
+
+  <div class="divider-space"></div>
+
+  <h2>Documented Exercises</h2>
+
+  <% if @list_of_workout_log_exercises.count == 0 %>
+    <div class="empty-state">
+      <p>No workout log exercises have been added for this day yet.</p>
+    </div>
+  <% else %>
+    <div class="list-stack">
+      <% @list_of_workout_log_exercises.each do |a_workout_log_exercise| %>
+        <% matching_exercises = Exercise.where({ :id => a_workout_log_exercise.exercise_id }) %>
+        <% the_exercise = matching_exercises.at(0) %>
+
+        <article class="secondary-card">
+          <h3><%= the_exercise.name %></h3>
+
+          <p>
+            <span class="meta-label">Workout log exercise id:</span>
+            <%= a_workout_log_exercise.id %>
+          </p>
+
+          <div class="action-row">
+            <a class="action-link" href="/workout_log_exercises/<%= a_workout_log_exercise.id %>">View logged exercise</a>
+          </div>
+        </article>
+      <% end %>
+    </div>
   <% end %>
-</ul>
-
-<p>
-  <a href="/my_workout_logs">Back to My Workout Logs</a>
-</p>
+</main>

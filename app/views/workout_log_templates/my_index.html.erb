@@ -1,41 +1,49 @@
-<h1>My Workout Logs</h1>
+<main class="page-shell">
+  <div class="page-topbar">
+    <a class="back-link" href="/">← Back to dashboard</a>
+  </div>
 
-<ul>
-  <% @list_of_workout_logs.each do |a_workout_log| %>
-    <% matching_workout_log_exercises = WorkoutLogExercise.where({ :workout_log_id => a_workout_log.id }) %>
+  <h1 class="page-title">My Workout Logs</h1>
+  <p class="page-subtitle">View each logged day, then click in to see the documented exercises.</p>
 
-    <li>
-      <p>
-        <strong>Date:</strong>
-        <%= a_workout_log.logged_on %>
-      </p>
+  <% if @list_of_workout_logs.count == 0 %>
+    <div class="empty-state">
+      <p>You do not have any workout logs yet.</p>
+      <p><a href="/new_workout_log_exercise">Log an exercise</a></p>
+    </div>
+  <% else %>
+    <div class="list-stack">
+      <% @list_of_workout_logs.each do |a_workout_log| %>
+        <% matching_workout_log_exercises = WorkoutLogExercise.where({ :workout_log_id => a_workout_log.id }) %>
 
-      <p>
-        <strong>Duration in minutes:</strong>
-        <%= a_workout_log.duration_minutes %>
-      </p>
+        <article class="page-card">
+          <h2><%= a_workout_log.logged_on %></h2>
 
-      <p>
-        <strong>Notes:</strong>
-        <%= a_workout_log.notes %>
-      </p>
+          <div class="meta-stack">
+            <p>
+              <span class="meta-label">Duration in minutes:</span>
+              <%= a_workout_log.duration_minutes %>
+            </p>
 
-      <p>
-        <strong>Workout log exercises count:</strong>
-        <%= matching_workout_log_exercises.count %>
-      </p>
+            <p>
+              <span class="meta-label">Notes:</span>
+              <%= a_workout_log.notes %>
+            </p>
 
-      <p>
-        <a href="/workout_logs/<%= a_workout_log.id %>">View log details</a>
-      </p>
+            <p>
+              <span class="meta-label">Logged exercises:</span>
+              <%= matching_workout_log_exercises.count %>
+            </p>
+          </div>
 
-      <p>
-        <a href="/workout_logs/<%= a_workout_log.id %>/edit">Edit duration and notes</a>
-      </p>
-
-      <p>
-        <a href="/delete_workout_log/<%= a_workout_log.id %>">Delete workout log</a>
-      </p>
-    </li>
+          <div class="action-row">
+            <a class="action-link" href="/workout_logs/<%= a_workout_log.id %>">View log details</a>
+            <a class="action-link" href="/workout_logs/<%= a_workout_log.id %>/edit">Edit duration and notes</a>
+            <a class="action-link" href="/delete_workout_log/<%= a_workout_log.id %>">Delete workout log</a>
+          </div>
+        </article>
+      <% end %>
+    </div>
   <% end %>
-</ul>
+</main>
+

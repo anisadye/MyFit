@@ -1,20 +1,53 @@
-<h1>My Saved Plans</h1>
+<main class="page-shell">
+  <div class="page-topbar">
+    <a class="back-link" href="/">← Back to dashboard</a>
+  </div>
 
-<ul>
-  <% @list_of_user_saved_plans.each do |a_user_saved_plan| %>
-    <% matching_workout_plans = WorkoutPlan.where({ :id => a_user_saved_plan.workout_plan_id }) %>
-    <% the_workout_plan = matching_workout_plans.at(0) %>
+  <h1 class="page-title">My Saved Plans</h1>
+  <p class="page-subtitle">Plans you have saved and can return to anytime.</p>
 
-    <li>
-      <a href="/workout_plans/<%= the_workout_plan.id %>">
-        <%= the_workout_plan.title %>
-      </a>
+  <% if @list_of_user_saved_plans.count == 0 %>
+    <div class="empty-state">
+      <p>You have not saved any workout plans yet.</p>
+      <p><a href="/workout_plans">Browse workout plans</a></p>
+    </div>
+  <% else %>
+    <div class="page-grid">
+      <% @list_of_user_saved_plans.each do |a_user_saved_plan| %>
+        <% matching_workout_plans = WorkoutPlan.where({ :id => a_user_saved_plan.workout_plan_id }) %>
+        <% the_workout_plan = matching_workout_plans.at(0) %>
 
-      <form action="/unsave_workout_plan/<%= the_workout_plan.id %>" method="post">
-        <button type="submit">Unsave</button>
-      </form>
-    </li>
+        <% if the_workout_plan != nil %>
+          <article class="page-card">
+            <h2><%= the_workout_plan.title %></h2>
+
+            <div class="meta-stack">
+              <p>
+                <span class="meta-label">Difficulty:</span>
+                <%= the_workout_plan.difficulty %>
+              </p>
+
+              <p>
+                <span class="meta-label">Duration per day:</span>
+                <%= the_workout_plan.estimated_duration_min %>
+              </p>
+
+              <p>
+                <span class="meta-label">Total days:</span>
+                <%= the_workout_plan.total_days %>
+              </p>
+            </div>
+
+            <div class="action-row">
+              <a class="action-link" href="/workout_plans/<%= the_workout_plan.id %>">More details</a>
+
+              <form action="/unsave_workout_plan/<%= the_workout_plan.id %>" method="post">
+                <button class="action-button" type="submit">Unsave</button>
+              </form>
+            </div>
+          </article>
+        <% end %>
+      <% end %>
+    </div>
   <% end %>
-</ul>
-
-<p><a href="/">Back to Dashboard</a></p>
+</main>
