@@ -5,6 +5,8 @@
 #  id                     :bigint           not null, primary key
 #  email                  :string
 #  encrypted_password     :string           default(""), not null
+#  first_name             :string
+#  last_name              :string
 #  name                   :string
 #  password_hash          :string
 #  remember_created_at    :datetime

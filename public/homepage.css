@@ -439,3 +439,31 @@ body {
   background-color: #fff3f1;
   border-color: #efc7c1;
 }
+
+.account-form-group {
+  margin-bottom: 16px;
+}
+
+.account-form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #22302a;
+}
+
+.account-form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d5dfd9;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #22302a;
+  box-sizing: border-box;
+}
+
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}

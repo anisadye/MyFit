@@ -1,43 +1,81 @@
-<h2>Edit <%= resource_name.to_s.humanize %></h2>
-
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
-
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+<main class="page-shell">
+  <div class="page-topbar">
+    <a class="back-link" href="/">← Back to dashboard</a>
   </div>
 
-  <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-    <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
-  <% end %>
+  <h1 class="page-title">Update Account</h1>
+  <p class="page-subtitle">Edit your account information.</p>
 
-  <div class="field">
-    <%= f.label :password %> <i>(leave blank if you don't want to change it)</i><br />
-    <%= f.password_field :password, autocomplete: "new-password" %>
-    <% if @minimum_password_length %>
-      <br />
-      <em><%= @minimum_password_length %> characters minimum</em>
+  <article class="form-card">
+    <h2>Update Name</h2>
+
+    <form action="/update_account_names" method="post">
+      <div class="account-form-group">
+        <label for="first_name_box">First name</label>
+        <input type="text" id="first_name_box" name="query_first_name" value="<%= current_user.first_name %>">
+      </div>
+
+      <div class="account-form-group">
+        <label for="last_name_box">Last name</label>
+        <input type="text" id="last_name_box" name="query_last_name" value="<%= current_user.last_name %>">
+      </div>
+
+      <div class="account-actions">
+        <button class="action-button" type="submit">Update name</button>
+      </div>
+    </form>
+  </article>
+
+  <div class="divider-space"></div>
+
+  <article class="form-card">
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { :method => :put }) do |f| %>
+      <%= render "devise/shared/error_messages", :resource => resource %>
+
+      <div class="account-form-group">
+        <%= f.label(:email) %>
+        <%= f.email_field(:email, autofocus: true, autocomplete: "email") %>
+      </div>
+
+      <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+        <p>Currently waiting confirmation for: <%= resource.unconfirmed_email %></p>
+      <% end %>
+
+      <div class="account-form-group">
+        <%= f.label(:password) %>
+        <p class="page-subtitle">Leave blank if you do not want to change it.</p>
+        <%= f.password_field(:password, autocomplete: "new-password") %>
+
+        <% if @minimum_password_length %>
+          <p class="page-subtitle"><%= @minimum_password_length %> characters minimum</p>
+        <% end %>
+      </div>
+
+      <div class="account-form-group">
+        <%= f.label(:password_confirmation) %>
+        <%= f.password_field(:password_confirmation, autocomplete: "new-password") %>
+      </div>
+
+      <div class="account-form-group">
+        <%= f.label(:current_password) %>
+        <p class="page-subtitle">We need your current password to confirm your changes.</p>
+        <%= f.password_field(:current_password, autocomplete: "current-password") %>
+      </div>
+
+      <div class="account-actions">
+        <%= f.submit("Update account", { :class => "action-button" }) %>
+      </div>
     <% end %>
-  </div>
+  </article>
 
-  <div class="field">
-    <%= f.label :password_confirmation %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
-  </div>
+  <div class="divider-space"></div>
 
-  <div class="field">
-    <%= f.label :current_password %> <i>(we need your current password to confirm your changes)</i><br />
-    <%= f.password_field :current_password, autocomplete: "current-password" %>
-  </div>
+  <article class="page-card">
+    <h2>Cancel my account</h2>
+    <p>If you no longer want this account, you can delete it here.</p>
 
-  <div class="actions">
-    <%= f.submit "Update" %>
-  </div>
-<% end %>
-
-<h3>Cancel my account</h3>
-
-<div>Unhappy? <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %></div>
-
-<%= link_to "Back", :back %>
+    <div class="account-actions">
+      <%= button_to("Cancel my account", registration_path(resource_name), { :method => :delete, :data => { :confirm => "Are you sure?", :turbo_confirm => "Are you sure?" }, :class => "action-button danger-link" }) %>
+    </div>
+  </article>
+</main>

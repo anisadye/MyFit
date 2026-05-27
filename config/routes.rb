@@ -1,5 +1,7 @@
 Rails.application.routes.draw do
   devise_for( :users)
+  post("/update_account_names", { :controller => "pages", :action => "update_account_names" })
+
   # Routes for the Fitness class resource:
 
   # HOMEPAGE
