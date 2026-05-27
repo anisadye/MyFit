@@ -1,28 +1,77 @@
-<main class="container">
-  <h1>MyFit Dashboard</h1>
+<main class="home-shell">
+  <section class="topbar-row">
+    <div class="topbar-left">
+      <p class="eyebrow">MyFit Dashboard</p>
+    </div>
 
-  <p>Welcome, <%= current_user.name %>!</p>
+    <div class="topbar-actions">
+      <a class="topbar-link" href="/users/edit">Update account</a>
+      <a class="topbar-link" href="/sign_out">Sign out</a>
+    </div>
+  </section>
 
-  <nav>
-    <ul>
-      <li><a href="/my_saved_plans">My Saved Plans</a></li>
-      <li><a href="/workout_plans">Workout Plans</a></li>
-      <li><a href="/my_workout_logs">My Workout Logs</a></li>
-      <li><a href="/fitness_classes">Fitness Classes</a></li>
-      <li><a href="/my_class_logs">My Fitness Class Logs</a></li>
-      <li><a href="/exercises">Exercises</a></li>
-      <li><a href="/my_workout_log_exercises">Workout Log Exercises</a></li>
-    </ul>
-  </nav>
+  <section class="hero-block">
+    <h1>Hello, <%= current_user.name %>!</h1>
+    <p>How are you moving today?</p>
+  </section>
 
-  <article>
-    <form action="/sign_out" method="get">
-      <button type="submit">Sign out</button>
-    </form>
+  <section class="quick-actions">
+    <a class="quick-action-link" href="/new_workout_log_exercise">
+      <span class="quick-action-icon">+</span>
+      <span>Log exercises</span>
+    </a>
 
-    <form action="/users/edit" method="get">
-      <button type="submit" class="secondary">Update account information</button>
-    </form>
-  </article>
+    <a class="quick-action-link" href="/workout_plans">
+      <span class="quick-action-icon">★</span>
+      <span>Save a plan</span>
+    </a>
+  </section>
 
+  <section class="section-block">
+    <div class="section-header">
+      <h2>My activity</h2>
+      <p>Your personal fitness tracking space</p>
+    </div>
+
+    <div class="card-grid">
+      <a class="dashboard-card" href="/my_workout_logs">
+        <div class="card-icon card-icon-green">◷</div>
+        <h3>My workout logs</h3>
+        <p>View and track every session you've recorded</p>
+      </a>
+
+      <a class="dashboard-card" href="/my_workout_log_exercises">
+        <div class="card-icon card-icon-green">✓</div>
+        <h3>Workout log exercises</h3>
+        <p>View and add exercises to your workout logs</p>
+      </a>
+
+      <a class="dashboard-card" href="/my_saved_plans">
+        <div class="card-icon card-icon-green">♥</div>
+        <h3>My saved plans</h3>
+        <p>Plans you've saved and are following</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-header">
+      <h2>Library</h2>
+      <p>Browse plans and explore exercises</p>
+    </div>
+
+    <div class="card-grid">
+      <a class="dashboard-card" href="/workout_plans">
+        <div class="card-icon card-icon-purple">▣</div>
+        <h3>Workout plans</h3>
+        <p>Browse structured multi-day programs</p>
+      </a>
+
+      <a class="dashboard-card" href="/exercises">
+        <div class="card-icon card-icon-purple">⌕</div>
+        <h3>Exercise library</h3>
+        <p>Search exercises</p>
+      </a>
+    </div>
+  </section>
 </main>
