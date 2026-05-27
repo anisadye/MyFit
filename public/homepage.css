@@ -375,3 +375,67 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+.form-card {
+  background-color: #ffffff;
+  border: 1px solid #dde5e0;
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.form-grid label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #22302a;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d5dfd9;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #22302a;
+  box-sizing: border-box;
+}
+
+.form-grid textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.inline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background-color: #f3f7f5;
+  border: 1px solid #dbe5df;
+  color: #4e5c56;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.section-space {
+  margin-top: 18px;
+}
+
+.danger-link:hover {
+  background-color: #fff3f1;
+  border-color: #efc7c1;
+}

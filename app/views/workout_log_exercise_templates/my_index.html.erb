@@ -1,18 +1,45 @@
-<h1>My Workout Log Exercises</h1>
+<main class="page-shell">
+  <div class="page-topbar">
+    <a class="back-link" href="/">← Back to dashboard</a>
+    <a class="action-link" href="/new_workout_log_exercise">Log exercise</a>
+  </div>
 
-<p>
-  <a href="/new_workout_log_exercise">Log a new exercise</a>
-</p>
+  <h1 class="page-title">Workout Log Exercises</h1>
+  <p class="page-subtitle">View and manage each exercise entry you have logged.</p>
 
-<ul>
-  <% @list_of_workout_log_exercises.each do |a_workout_log_exercise| %>
-    <% matching_exercises = Exercise.where({ :id => a_workout_log_exercise.exercise_id }) %>
-    <% the_exercise = matching_exercises.at(0) %>
+  <% if @list_of_workout_log_exercises.count == 0 %>
+    <div class="empty-state">
+      <p>You have not logged any exercises yet.</p>
+      <p><a href="/new_workout_log_exercise">Log your first exercise</a></p>
+    </div>
+  <% else %>
+    <div class="list-stack">
+      <% @list_of_workout_log_exercises.each do |a_workout_log_exercise| %>
+        <% matching_exercises = Exercise.where({ :id => a_workout_log_exercise.exercise_id }) %>
+        <% the_exercise = matching_exercises.at(0) %>
 
-    <li>
-      <a href="/workout_log_exercises/<%= a_workout_log_exercise.id %>">
-        <%= the_exercise.title %> - Day <%= a_workout_log_exercise.log_day %>
-      </a>
-    </li>
+        <article class="page-card">
+          <h2><%= the_exercise.name %></h2>
+
+          <div class="meta-stack">
+            <p>
+              <span class="meta-label">Log day:</span>
+              <%= a_workout_log_exercise.log_day %>
+            </p>
+
+            <p>
+              <span class="meta-label">Workout log exercise id:</span>
+              <%= a_workout_log_exercise.id %>
+            </p>
+          </div>
+
+          <div class="action-row">
+            <a class="action-link" href="/workout_log_exercises/<%= a_workout_log_exercise.id %>">View details</a>
+            <a class="action-link" href="/workout_log_exercises/<%= a_workout_log_exercise.id %>/edit">Edit</a>
+            <a class="action-link danger-link" href="/delete_workout_log_exercise/<%= a_workout_log_exercise.id %>">Delete</a>
+          </div>
+        </article>
+      <% end %>
+    </div>
   <% end %>
-</ul>
+</main>

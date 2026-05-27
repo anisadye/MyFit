@@ -1,17 +1,38 @@
-<h1>Exercises</h1>
+<main class="page-shell">
+  <div class="page-topbar">
+    <a class="back-link" href="/">← Back to dashboard</a>
+    <a class="action-link" href="/new_exercise">Add new exercise</a>
+  </div>
 
-<p>
-  <a href="/new_exercise">Add a new exercise</a>
-</p>
+  <h1 class="page-title">Exercise Library</h1>
+  <p class="page-subtitle">Browse, add, update, and manage your exercise list.</p>
 
-<ul>
-  <% @list_of_exercises.each do |an_exercise| %>
-    <li>
-      <a href="/exercises/<%= an_exercise.id %>">
-        <%= an_exercise.name %>
-      </a>
-    </li>
+  <% if @list_of_exercises.count == 0 %>
+    <div class="empty-state">
+      <p>No exercises have been added yet.</p>
+      <p><a href="/new_exercise">Add your first exercise</a></p>
+    </div>
+  <% else %>
+    <div class="page-grid">
+      <% @list_of_exercises.each do |an_exercise| %>
+        <article class="page-card">
+          <h2><%= an_exercise.name %></h2>
+
+          <div class="inline-meta">
+            <span class="meta-pill"><%= an_exercise.muscle_group %></span>
+            <span class="meta-pill"><%= an_exercise.difficulty %></span>
+            <span class="meta-pill"><%= an_exercise.equipment %></span>
+          </div>
+
+          <p><%= an_exercise.instructions %></p>
+
+          <div class="action-row">
+            <a class="action-link" href="/exercises/<%= an_exercise.id %>">View details</a>
+            <a class="action-link" href="/exercises/<%= an_exercise.id %>/edit">Edit</a>
+            <a class="action-link danger-link" href="/delete_exercise/<%= an_exercise.id %>">Delete</a>
+          </div>
+        </article>
+      <% end %>
+    </div>
   <% end %>
-</ul>
-
-<hr>
+</main>

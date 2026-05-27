@@ -1,35 +1,27 @@
-<h1><%= @the_exercise.name %></h1>
+<main class="page-shell">
+  <div class="page-topbar">
+    <a class="back-link" href="/">← Back to dashboard</a>
+    <a class="back-link" href="/exercises">Back to Exercise Library</a>
+  </div>
 
-<p>
-  <strong>Fitness targeted:</strong>
-  <%= @the_exercise.muscle_group %>
-</p>
+  <h1 class="page-title"><%= @the_exercise.name %></h1>
+  <p class="page-subtitle">Exercise details and instructions.</p>
 
-<p>
-  <strong>Equipment:</strong>
-  <%= @the_exercise.equipment %>
-</p>
+  <article class="page-card">
+    <div class="inline-meta">
+      <span class="meta-pill"><%= @the_exercise.muscle_group %></span>
+      <span class="meta-pill"><%= @the_exercise.difficulty %></span>
+      <span class="meta-pill"><%= @the_exercise.equipment %></span>
+    </div>
 
-<p>
-  <strong>Difficulty:</strong>
-  <%= @the_exercise.difficulty %>
-</p>
+    <p>
+      <span class="meta-label">Instructions:</span>
+      <%= @the_exercise.instructions %>
+    </p>
 
-<p>
-  <strong>Instructions:</strong>
-  <%= @the_exercise.instructions %>
-</p>
-
-<p>
-  <a href="/exercises">Back to Exercises</a>
-</p>
-
-<p>
-  <a href="/exercises/<%= @the_exercise.id %>/edit">Edit this exercise</a>
-</p>
-
-<p>
-  <a href="/delete_exercise/<%= @the_exercise.id %>">Delete this exercise</a>
-</p>
-
-<hr>
+    <div class="action-row">
+      <a class="action-link" href="/exercises/<%= @the_exercise.id %>/edit">Edit this exercise</a>
+      <a class="action-link danger-link" href="/delete_exercise/<%= @the_exercise.id %>">Delete this exercise</a>
+    </div>
+  </article>
+</main>

@@ -1,39 +1,49 @@
-<h1>Edit Exercise</h1>
-
-<form action="/modify_exercise/<%= @the_exercise.id %>" method="post">
-  <div>
-    <label for="title_box">Title</label>
-    <input type="text" id="title_box" name="query_title" value="<%= @the_exercise.title %>">
+<main class="page-shell">
+  <div class="page-topbar">
+    <a class="back-link" href="/">← Back to dashboard</a>
+    <a class="back-link" href="/exercises/<%= @the_exercise.id %>">Back to Exercise</a>
   </div>
 
-  <div>
-    <label for="fitness_targeted_box">Fitness targeted</label>
-    <input type="text" id="fitness_targeted_box" name="query_fitness_targeted" value="<%= @the_exercise.fitness_targeted %>">
-  </div>
+  <h1 class="page-title">Edit Exercise</h1>
+  <p class="page-subtitle">Update the details for this exercise.</p>
 
-  <div>
-    <label for="equipment_box">Equipment</label>
-    <input type="text" id="equipment_box" name="query_equipment" value="<%= @the_exercise.equipment %>">
-  </div>
+  <article class="form-card">
+    <form action="/modify_exercise/<%= @the_exercise.id %>" method="post">
+      <div class="form-grid">
+        <div>
+          <label for="title_box">Title</label>
+          <input type="text" id="title_box" name="query_title" value="<%= @the_exercise.name %>">
+        </div>
 
-  <div>
-    <label for="difficulty_box">Difficulty</label>
-    <select id="difficulty_box" name="query_difficulty">
-      <option value="Easy" <%= "selected" if @the_exercise.difficulty == "Easy" %>>Easy</option>
-      <option value="Intermediate" <%= "selected" if @the_exercise.difficulty == "Intermediate" %>>Intermediate</option>
-      <option value="Difficult" <%= "selected" if @the_exercise.difficulty == "Difficult" %>>Difficult</option>
-      <option value="Varies" <%= "selected" if @the_exercise.difficulty == "Varies" %>>Varies</option>
-    </select>
-  </div>
+        <div>
+          <label for="fitness_targeted_box">Fitness targeted</label>
+          <input type="text" id="fitness_targeted_box" name="query_fitness_targeted" value="<%= @the_exercise.muscle_group %>">
+        </div>
 
-  <div>
-    <label for="instructions_box">Instructions</label>
-    <textarea id="instructions_box" name="query_instructions"><%= @the_exercise.instructions %></textarea>
-  </div>
+        <div>
+          <label for="equipment_box">Equipment</label>
+          <input type="text" id="equipment_box" name="query_equipment" value="<%= @the_exercise.equipment %>">
+        </div>
 
-  <button type="submit">Update exercise</button>
-</form>
+        <div>
+          <label for="difficulty_box">Difficulty</label>
+          <select id="difficulty_box" name="query_difficulty">
+            <option value="Easy" <%= "selected" if @the_exercise.difficulty == "Easy" %>>Easy</option>
+            <option value="Intermediate" <%= "selected" if @the_exercise.difficulty == "Intermediate" %>>Intermediate</option>
+            <option value="Difficult" <%= "selected" if @the_exercise.difficulty == "Difficult" %>>Difficult</option>
+            <option value="Varies" <%= "selected" if @the_exercise.difficulty == "Varies" %>>Varies</option>
+          </select>
+        </div>
 
-<p>
-  <a href="/exercises/<%= @the_exercise.id %>">Back to Exercise</a>
-</p>
+        <div>
+          <label for="instructions_box">Instructions</label>
+          <textarea id="instructions_box" name="query_instructions"><%= @the_exercise.instructions %></textarea>
+        </div>
+
+        <div class="action-row">
+          <button class="action-button" type="submit">Update exercise</button>
+        </div>
+      </div>
+    </form>
+  </article>
+</main>

@@ -1,47 +1,61 @@
 <% matching_exercises = Exercise.where({ :id => @the_workout_log_exercise.exercise_id }) %>
 <% the_exercise = matching_exercises.at(0) %>
 
-<h1><%= the_exercise.title %></h1>
+<main class="page-shell">
+  <div class="page-topbar">
+    <a class="back-link" href="/">← Back to dashboard</a>
+    <a class="back-link" href="/my_workout_log_exercises">Back to Workout Log Exercises</a>
+  </div>
 
-<p>
-  <strong>Log day:</strong>
-  <%= @the_workout_log_exercise.log_day %>
-</p>
+  <h1 class="page-title"><%= the_exercise.name %></h1>
+  <p class="page-subtitle">Review the details of this logged exercise entry.</p>
 
-<p>
-  <strong>Weight used:</strong>
-  <%= @the_workout_log_exercise.weight_used %>
-</p>
+  <article class="page-card">
+    <div class="meta-stack">
+      <p>
+        <span class="meta-label">Workout log exercise id:</span>
+        <%= @the_workout_log_exercise.id %>
+      </p>
 
-<p>
-  <strong>Reps:</strong>
-  <%= @the_workout_log_exercise.reps %>
-</p>
+      <p>
+        <span class="meta-label">Log day:</span>
+        <%= @the_workout_log_exercise.log_day %>
+      </p>
 
-<p>
-  <strong>Sets:</strong>
-  <%= @the_workout_log_exercise.sets %>
-</p>
+      <p>
+        <span class="meta-label">Weight used:</span>
+        <%= @the_workout_log_exercise.weight_used %>
+      </p>
 
-<p>
-  <strong>Distance:</strong>
-  <%= @the_workout_log_exercise.distance %>
-</p>
+      <p>
+        <span class="meta-label">Reps:</span>
+        <%= @the_workout_log_exercise.reps %>
+      </p>
 
-<p>
-  <strong>Speed:</strong>
-  <%= @the_workout_log_exercise.speed %>
-</p>
+      <p>
+        <span class="meta-label">Sets:</span>
+        <%= @the_workout_log_exercise.sets %>
+      </p>
 
-<p>
-  <strong>Calories burned:</strong>
-  <%= @the_workout_log_exercise.calories_burned %>
-</p>
+      <p>
+        <span class="meta-label">Distance:</span>
+        <%= @the_workout_log_exercise.distance %>
+      </p>
 
-<p>
-  <a href="/my_workout_log_exercises">Back to Workout Log Exercises</a>
-</p>
+      <p>
+        <span class="meta-label">Speed:</span>
+        <%= @the_workout_log_exercise.speed %>
+      </p>
 
-<p>
-  <a href="/delete_workout_log_exercise/<%= @the_workout_log_exercise.id %>">Delete this log entry</a>
-</p>
+      <p>
+        <span class="meta-label">Calories burned:</span>
+        <%= @the_workout_log_exercise.calories_burned %>
+      </p>
+    </div>
+
+    <div class="action-row">
+      <a class="action-link" href="/workout_log_exercises/<%= @the_workout_log_exercise.id %>/edit">Edit this log entry</a>
+      <a class="action-link danger-link" href="/delete_workout_log_exercise/<%= @the_workout_log_exercise.id %>">Delete this log entry</a>
+    </div>
+  </article>
+</main>
