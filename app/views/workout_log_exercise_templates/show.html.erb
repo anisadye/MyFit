@@ -12,45 +12,54 @@
 
   <article class="page-card">
     <div class="meta-stack">
-      <p>
-        <span class="meta-label">Workout log exercise id:</span>
-        <%= @the_workout_log_exercise.id %>
-      </p>
+      <% if @the_workout_log_exercise.log_day.present? %>
+        <p>
+          <span class="meta-label">Log day:</span>
+          <%= @the_workout_log_exercise.log_day %>
+        </p>
+      <% end %>
 
-      <p>
-        <span class="meta-label">Log day:</span>
-        <%= @the_workout_log_exercise.log_day %>
-      </p>
+      <% if @the_workout_log_exercise.weight_used.present? %>
+        <p>
+          <span class="meta-label">Weight used:</span>
+          <%= @the_workout_log_exercise.weight_used %>
+        </p>
+      <% end %>
 
-      <p>
-        <span class="meta-label">Weight used:</span>
-        <%= @the_workout_log_exercise.weight_used %>
-      </p>
+      <% if @the_workout_log_exercise.reps.present? %>
+        <p>
+          <span class="meta-label">Reps:</span>
+          <%= @the_workout_log_exercise.reps %>
+        </p>
+      <% end %>
 
-      <p>
-        <span class="meta-label">Reps:</span>
-        <%= @the_workout_log_exercise.reps %>
-      </p>
+      <% if @the_workout_log_exercise.sets.present? %>
+        <p>
+          <span class="meta-label">Sets:</span>
+          <%= @the_workout_log_exercise.sets %>
+        </p>
+      <% end %>
 
-      <p>
-        <span class="meta-label">Sets:</span>
-        <%= @the_workout_log_exercise.sets %>
-      </p>
+      <% if @the_workout_log_exercise.distance.present? %>
+        <p>
+          <span class="meta-label">Distance:</span>
+          <%= @the_workout_log_exercise.distance %>
+        </p>
+      <% end %>
 
-      <p>
-        <span class="meta-label">Distance:</span>
-        <%= @the_workout_log_exercise.distance %>
-      </p>
+      <% if @the_workout_log_exercise.speed.present? %>
+        <p>
+          <span class="meta-label">Speed:</span>
+          <%= @the_workout_log_exercise.speed %>
+        </p>
+      <% end %>
 
-      <p>
-        <span class="meta-label">Speed:</span>
-        <%= @the_workout_log_exercise.speed %>
-      </p>
-
-      <p>
-        <span class="meta-label">Calories burned:</span>
-        <%= @the_workout_log_exercise.calories_burned %>
-      </p>
+      <% if @the_workout_log_exercise.calories_burned.present? %>
+        <p>
+          <span class="meta-label">Calories burned:</span>
+          <%= @the_workout_log_exercise.calories_burned %>
+        </p>
+      <% end %>
     </div>
 
     <div class="action-row">
