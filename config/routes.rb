@@ -136,10 +136,12 @@ Rails.application.routes.draw do
 
   # UPDATE
 
-  post("/modify_plan_exercise/:path_id", { :controller => "plan_exercises", :action => "update" })
+  post("/modify_plan_exercise/:path_id", { :controller => "plan_exercises", :action => "update_row" })
+  get("/plan_exercises/:path_id/edit", { :controller => "plan_exercises", :action => "edit_form" })
 
   # DELETE
-  get("/delete_plan_exercise/:path_id", { :controller => "plan_exercises", :action => "destroy" })
+  get("/delete_plan_exercise/:path_id", { :controller => "plan_exercises", :action => "destroy_row" })
+
 
   #------------------------------
 

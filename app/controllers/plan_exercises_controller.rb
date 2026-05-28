@@ -87,4 +87,43 @@ class PlanExercisesController < ApplicationController
 
     render({ :template => "plan_exercise_templates/new_form_for_workout_plan" })
   end
+
+  def edit_form
+    the_id = params.fetch("path_id")
+
+    matching_plan_exercises = PlanExercise.where({ :id => the_id })
+    @the_plan_exercise = matching_plan_exercises.at(0)
+
+    @list_of_exercises = Exercise.all.order({ :name => :asc })
+
+    render({ :template => "plan_exercise_templates/edit_form" })
+  end
+
+  def update_row
+    the_id = params.fetch("path_id")
+
+    matching_plan_exercises = PlanExercise.where({ :id => the_id })
+    the_plan_exercise = matching_plan_exercises.at(0)
+
+    the_plan_exercise.exercise_id = params.fetch("query_exercise_id")
+    the_plan_exercise.sets = params.fetch("query_sets")
+    the_plan_exercise.reps = params.fetch("query_reps")
+    the_plan_exercise.day_offset = params.fetch("query_day_offset")
+    the_plan_exercise.order_within_workout = params.fetch("query_order_within_workout")
+    the_plan_exercise.save
+
+    redirect_to("/workout_plans/#{the_plan_exercise.workout_plan_id}")
+  end
+
+  def destroy_row
+    the_id = params.fetch("path_id")
+
+    matching_plan_exercises = PlanExercise.where({ :id => the_id })
+    the_plan_exercise = matching_plan_exercises.at(0)
+
+    the_workout_plan_id = the_plan_exercise.workout_plan_id
+    the_plan_exercise.destroy
+
+    redirect_to("/workout_plans/#{the_workout_plan_id}")
+  end
 end
