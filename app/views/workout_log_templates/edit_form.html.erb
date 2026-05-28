@@ -1,19 +1,29 @@
-<h1>Edit Workout Log</h1>
-
-<form action="/modify_workout_log/<%= @the_workout_log.id %>" method="post">
-  <div>
-    <label for="duration_minutes_box">Duration in minutes</label>
-    <input type="number" id="duration_minutes_box" name="query_duration_minutes" value="<%= @the_workout_log.duration_minutes %>">
+<main class="page-shell">
+  <div class="page-topbar">
+    <a class="back-link" href="/">← Back to dashboard</a>
+    <a class="back-link" href="/workout_logs/<%= @the_workout_log.id %>">Back to Workout Log</a>
   </div>
 
-  <div>
-    <label for="notes_box">Notes</label>
-    <textarea id="notes_box" name="query_notes"><%= @the_workout_log.notes %></textarea>
-  </div>
+  <h1 class="page-title">Edit Workout Log</h1>
+  <p class="page-subtitle">Update the manually added details for this workout log.</p>
 
-  <button type="submit">Update workout log</button>
-</form>
+  <article class="form-card">
+    <form action="/modify_workout_log/<%= @the_workout_log.id %>" method="post">
+      <div class="form-grid">
+        <div>
+          <label for="duration_minutes_box">Duration in minutes</label>
+          <input type="number" id="duration_minutes_box" name="query_duration_minutes" value="<%= @the_workout_log.duration_minutes %>">
+        </div>
 
-<p>
-  <a href="/workout_logs/<%= @the_workout_log.id %>">Back to Workout Log</a>
-</p>
+        <div>
+          <label for="notes_box">Notes</label>
+          <textarea id="notes_box" name="query_notes"><%= @the_workout_log.notes %></textarea>
+        </div>
+
+        <div class="action-row">
+          <button class="action-button" type="submit">Update workout log</button>
+        </div>
+      </div>
+    </form>
+  </article>
+</main>

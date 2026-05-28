@@ -48,8 +48,8 @@ class ExercisesController < ApplicationController
     matching_exercises = Exercise.where({ :id => the_id })
     the_exercise = matching_exercises.at(0)
 
-    the_exercise.title = params.fetch("query_title")
-    the_exercise.fitness_targeted = params.fetch("query_fitness_targeted")
+    the_exercise.name = params.fetch("query_title")
+    the_exercise.muscle_group = params.fetch("query_fitness_targeted")
     the_exercise.equipment = params.fetch("query_equipment")
     the_exercise.difficulty = params.fetch("query_difficulty")
     the_exercise.instructions = params.fetch("query_instructions")

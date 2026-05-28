@@ -61,6 +61,7 @@ Rails.application.routes.draw do
   get("/workout_log_exercises/:path_id", { :controller => "workout_log_exercises", :action => "show" })
 
   # UPDATE
+  post("/modify_workout_log/:path_id", { :controller => "workout_logs", :action => "update_row" })
 
   post("/modify_workout_log_exercise/:path_id", { :controller => "workout_log_exercises", :action => "update_row" })
   get("/workout_log_exercises/:path_id/edit", { :controller => "workout_log_exercises", :action => "edit_form" })
@@ -87,8 +88,6 @@ Rails.application.routes.draw do
   get("/workout_logs/:path_id", { :controller => "workout_logs", :action => "show" })
 
   # UPDATE
-
-  post("/modify_workout_log/:path_id", { :controller => "workout_logs", :action => "update" })
   get("/workout_logs/:path_id/edit", { :controller => "workout_logs", :action => "edit_form" })
   post("/modify_workout_log/:path_id", { :controller => "workout_logs", :action => "update_row" })
 
