@@ -123,6 +123,7 @@ Rails.application.routes.draw do
 
   # Routes for the Plan exercise resource:
 
+
   # CREATE
   post("/insert_plan_exercise", { :controller => "plan_exercises", :action => "create" })
 
@@ -143,19 +144,24 @@ Rails.application.routes.draw do
   # Routes for the Workout plan resource:
 
   # CREATE
-  post("/insert_workout_plan", { :controller => "workout_plans", :action => "create" })
+  post("/insert_workout_plan", { :controller => "workout_plans", :action => "create_row" })
 
   # READ
   get("/workout_plans", { :controller => "workout_plans", :action => "index" })
 
   get("/workout_plans/:path_id", { :controller => "workout_plans", :action => "show" })
+  post("/insert_plan_exercise_from_workout_plan/:path_id", { :controller => "plan_exercises", :action => "create_from_workout_plan" })
+
 
   # UPDATE
+  get("/workout_plans/:path_id/edit", { :controller => "workout_plans", :action => "edit_form" })
+  post("/modify_workout_plan/:path_id", { :controller => "workout_plans", :action => "update_row" })
 
-  post("/modify_workout_plan/:path_id", { :controller => "workout_plans", :action => "update" })
+  post("/save_workout_plan/:the_workout_plan_id", { :controller => "user_saved_plans", :action => "create_from_workout_plan" })
+  post("/unsave_workout_plan/:the_workout_plan_id", { :controller => "user_saved_plans", :action => "destroy_from_workout_plan" })
 
   # DELETE
-  get("/delete_workout_plan/:path_id", { :controller => "workout_plans", :action => "destroy" })
+  get("/delete_workout_plan/:path_id", { :controller => "workout_plans", :action => "destroy_row" })
 
 
   #------------------------------

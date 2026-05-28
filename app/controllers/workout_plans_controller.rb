@@ -7,21 +7,13 @@ class WorkoutPlansController < ApplicationController
     render({ :template => "workout_plan_templates/index" })
   end
 
-  # def show
-  #   the_id = params.fetch("path_id")
-
-  #   matching_workout_plans = WorkoutPlan.where({ :id => the_id })
-
-  #   @the_workout_plan = matching_workout_plans.at(0)
-
-  #   render({ :template => "workout_plan_templates/show" })
-  # end
-
   def show
     the_id = params.fetch("path_id")
 
     matching_workout_plans = WorkoutPlan.where({ :id => the_id })
     @the_workout_plan = matching_workout_plans.at(0)
+
+    @list_of_exercises = Exercise.all.order({ :name => :asc })
 
     matching_plan_exercises = PlanExercise.where({ :workout_plan_id => the_id })
     @list_of_plan_exercises = matching_plan_exercises.order({ :day_offset => :asc, :order_within_workout => :asc })
@@ -29,46 +21,63 @@ class WorkoutPlansController < ApplicationController
     render({ :template => "workout_plan_templates/show" })
   end
 
-  def create
+  def edit_form
+    the_id = params.fetch("path_id")
+
+    matching_workout_plans = WorkoutPlan.where({ :id => the_id })
+    @the_workout_plan = matching_workout_plans.at(0)
+
+    render({ :template => "workout_plan_templates/edit_form" })
+  end
+
+  def create_row
     the_workout_plan = WorkoutPlan.new
     the_workout_plan.title = params.fetch("query_title")
-    the_workout_plan.difficulty = params.fetch("query_difficulty")
     the_workout_plan.description = params.fetch("query_description")
-    the_workout_plan.estimated_duration_min = params.fetch("query_estimated_duration_min")
-    the_workout_plan.is_public = params.fetch("query_is_public")
+    the_workout_plan.difficulty = params.fetch("query_difficulty")
+    the_workout_plan.estimated_duration_min = params.fetch("query_duration_per_day")
+    the_workout_plan.total_days = params.fetch("query_total_days")
+    the_workout_plan.save
 
-    if the_workout_plan.valid?
-      the_workout_plan.save
-      redirect_to("/workout_plans", { :notice => "Workout plan created successfully." })
-    else
-      redirect_to("/workout_plans", { :alert => the_workout_plan.errors.full_messages.to_sentence })
-    end
+    redirect_to("/workout_plans/#{the_workout_plan.id}")
   end
 
-  def update
+  def update_row
     the_id = params.fetch("path_id")
-    the_workout_plan = WorkoutPlan.where({ :id => the_id }).at(0)
+
+    matching_workout_plans = WorkoutPlan.where({ :id => the_id })
+    the_workout_plan = matching_workout_plans.at(0)
 
     the_workout_plan.title = params.fetch("query_title")
-    the_workout_plan.difficulty = params.fetch("query_difficulty")
     the_workout_plan.description = params.fetch("query_description")
-    the_workout_plan.estimated_duration_min = params.fetch("query_estimated_duration_min")
-    the_workout_plan.is_public = params.fetch("query_is_public")
+    the_workout_plan.difficulty = params.fetch("query_difficulty")
+    the_workout_plan.duration_per_day = params.fetch("query_duration_per_day")
+    the_workout_plan.total_days = params.fetch("query_total_days")
+    the_workout_plan.save
 
-    if the_workout_plan.valid?
-      the_workout_plan.save
-      redirect_to("/workout_plans/#{the_workout_plan.id}", { :notice => "Workout plan updated successfully." } )
-    else
-      redirect_to("/workout_plans/#{the_workout_plan.id}", { :alert => the_workout_plan.errors.full_messages.to_sentence })
-    end
+    redirect_to("/workout_plans/#{the_workout_plan.id}")
   end
 
-  def destroy
+  def destroy_row
     the_id = params.fetch("path_id")
-    the_workout_plan = WorkoutPlan.where({ :id => the_id }).at(0)
 
-    the_workout_plan.destroy
+    matching_workout_plans = WorkoutPlan.where({ :id => the_id })
+    the_workout_plan = matching_workout_plans.at(0)
 
-    redirect_to("/workout_plans", { :notice => "Workout plan deleted successfully." } )
+    if the_workout_plan != nil
+      matching_user_saved_plans = UserSavedPlan.where({ :workout_plan_id => the_workout_plan.id })
+      matching_user_saved_plans.each do |a_user_saved_plan|
+        a_user_saved_plan.destroy
+      end
+
+      matching_plan_exercises = PlanExercise.where({ :workout_plan_id => the_workout_plan.id })
+      matching_plan_exercises.each do |a_plan_exercise|
+        a_plan_exercise.destroy
+      end
+
+      the_workout_plan.destroy
+    end
+
+    redirect_to("/workout_plans")
   end
 end

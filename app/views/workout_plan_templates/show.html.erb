@@ -5,7 +5,7 @@
   </div>
 
   <h1 class="page-title"><%= @the_workout_plan.title %></h1>
-  <p class="page-subtitle">View the full day-by-day structure for this workout plan.</p>
+  <p class="page-subtitle"><%= @the_workout_plan.description %></p>
 
   <article class="page-card">
     <div class="meta-stack">
@@ -26,8 +26,15 @@
     </div>
 
     <div class="action-row">
+      <a class="action-link" href="/workout_plans/<%= @the_workout_plan.id %>/edit">Edit</a>
+      <a class="action-link danger-link" href="/delete_workout_plan/<%= @the_workout_plan.id %>">Delete</a>
+
       <% if current_user != nil %>
-        <% matching_user_saved_plans = UserSavedPlan.where({ :user_id => current_user.id, :workout_plan_id => @the_workout_plan.id }) %>
+        <% matching_user_saved_plans = UserSavedPlan.where({
+          :user_id => current_user.id,
+          :workout_plan_id => @the_workout_plan.id
+        }) %>
+
         <% the_user_saved_plan = matching_user_saved_plans.at(0) %>
 
         <% if the_user_saved_plan == nil %>
@@ -45,13 +52,56 @@
 
   <div class="divider-space"></div>
 
+  <article class="form-card">
+    <h2>Add Exercise to This Plan</h2>
+
+    <form action="/insert_plan_exercise_from_workout_plan/<%= @the_workout_plan.id %>" method="post">
+      <div class="form-grid">
+        <div>
+          <label for="exercise_id_box">Exercise</label>
+          <select id="exercise_id_box" name="query_exercise_id">
+            <% @list_of_exercises.each do |an_exercise| %>
+              <option value="<%= an_exercise.id %>"><%= an_exercise.name %></option>
+            <% end %>
+          </select>
+        </div>
+
+        <div>
+          <label for="day_offset_box">Day number</label>
+          <input type="number" id="day_offset_box" name="query_day_offset">
+        </div>
+
+        <div>
+          <label for="sets_box">Sets</label>
+          <input type="number" id="sets_box" name="query_sets">
+        </div>
+
+        <div>
+          <label for="reps_box">Reps</label>
+          <input type="number" id="reps_box" name="query_reps">
+        </div>
+
+        <div>
+          <label for="order_within_workout_box">Order within workout day</label>
+          <input type="number" id="order_within_workout_box" name="query_order_within_workout">
+        </div>
+
+        <div class="action-row">
+          <button class="action-button" type="submit">Add exercise to plan</button>
+        </div>
+      </div>
+    </form>
+  </article>
+
+  <div class="divider-space"></div>
+
   <h2>Workout Details</h2>
 
   <% if @the_workout_plan.total_days != nil %>
     <div class="list-stack">
-      <% @the_workout_plan.total_days.times do |day_number| %>
+      <% (1..@the_workout_plan.total_days).each do |day_number| %>
         <article class="page-card day-block">
-          <h3>Day <%= day_number + 1 %></h3>
+          <h3>Day <%= day_number %></h3>
 
           <% day_plan_exercises = [] %>
           <% @list_of_plan_exercises.each do |a_plan_exercise| %>
@@ -91,6 +141,10 @@
           <% end %>
         </article>
       <% end %>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <p>Total days has not been set for this workout plan yet.</p>
     </div>
   <% end %>
 </main>

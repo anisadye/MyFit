@@ -61,4 +61,19 @@ class PlanExercisesController < ApplicationController
 
     redirect_to("/plan_exercises", { :notice => "Plan exercise deleted successfully." } )
   end
+
+  def create_from_workout_plan
+    the_workout_plan_id = params.fetch("path_id")
+
+    the_plan_exercise = PlanExercise.new
+    the_plan_exercise.workout_plan_id = the_workout_plan_id
+    the_plan_exercise.exercise_id = params.fetch("query_exercise_id")
+    the_plan_exercise.sets = params.fetch("query_sets")
+    the_plan_exercise.reps = params.fetch("query_reps")
+    the_plan_exercise.day_offset = params.fetch("query_day_offset")
+    the_plan_exercise.order_within_workout = params.fetch("query_order_within_workout")
+    the_plan_exercise.save
+
+    redirect_to("/workout_plans/#{the_workout_plan_id}")
+  end
 end
