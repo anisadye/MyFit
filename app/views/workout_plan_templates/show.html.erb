@@ -28,6 +28,7 @@
     <div class="action-row">
       <a class="action-link" href="/workout_plans/<%= @the_workout_plan.id %>/edit">Edit</a>
       <a class="action-link danger-link" href="/delete_workout_plan/<%= @the_workout_plan.id %>">Delete</a>
+      <a class="action-link" href="/workout_plans/<%= @the_workout_plan.id %>/new_plan_exercise">Add exercise</a>
 
       <% if current_user != nil %>
         <% matching_user_saved_plans = UserSavedPlan.where({
@@ -48,49 +49,6 @@
         <% end %>
       <% end %>
     </div>
-  </article>
-
-  <div class="divider-space"></div>
-
-  <article class="form-card">
-    <h2>Add Exercise to This Plan</h2>
-
-    <form action="/insert_plan_exercise_from_workout_plan/<%= @the_workout_plan.id %>" method="post">
-      <div class="form-grid">
-        <div>
-          <label for="exercise_id_box">Exercise</label>
-          <select id="exercise_id_box" name="query_exercise_id">
-            <% @list_of_exercises.each do |an_exercise| %>
-              <option value="<%= an_exercise.id %>"><%= an_exercise.name %></option>
-            <% end %>
-          </select>
-        </div>
-
-        <div>
-          <label for="day_offset_box">Day number</label>
-          <input type="number" id="day_offset_box" name="query_day_offset">
-        </div>
-
-        <div>
-          <label for="sets_box">Sets</label>
-          <input type="number" id="sets_box" name="query_sets">
-        </div>
-
-        <div>
-          <label for="reps_box">Reps</label>
-          <input type="number" id="reps_box" name="query_reps">
-        </div>
-
-        <div>
-          <label for="order_within_workout_box">Order within workout day</label>
-          <input type="number" id="order_within_workout_box" name="query_order_within_workout">
-        </div>
-
-        <div class="action-row">
-          <button class="action-button" type="submit">Add exercise to plan</button>
-        </div>
-      </div>
-    </form>
   </article>
 
   <div class="divider-space"></div>
@@ -135,6 +93,11 @@
                     <span class="meta-label">Order within workout day:</span>
                     <%= a_plan_exercise.order_within_workout %>
                   </p>
+
+                  <div class="action-row">
+                    <a class="action-link" href="/plan_exercises/<%= a_plan_exercise.id %>/edit">Edit exercise</a>
+                    <a class="action-link danger-link" href="/delete_plan_exercise/<%= a_plan_exercise.id %>">Delete exercise</a>
+                  </div>
                 </article>
               <% end %>
             </div>

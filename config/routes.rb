@@ -131,6 +131,8 @@ Rails.application.routes.draw do
   get("/plan_exercises", { :controller => "plan_exercises", :action => "index" })
 
   get("/plan_exercises/:path_id", { :controller => "plan_exercises", :action => "show" })
+  get("/workout_plans/:path_id/new_plan_exercise", { :controller => "plan_exercises", :action => "new_form_for_workout_plan" })
+
 
   # UPDATE
 
@@ -142,9 +144,13 @@ Rails.application.routes.draw do
   #------------------------------
 
   # Routes for the Workout plan resource:
+  get("/workout_plans/:path_id/new_plan_exercise", { :controller => "plan_exercises", :action => "new_form_for_workout_plan" })
+
 
   # CREATE
   post("/insert_workout_plan", { :controller => "workout_plans", :action => "create_row" })
+  get("/new_workout_plan", { :controller => "workout_plans", :action => "new_form" })
+
 
   # READ
   get("/workout_plans", { :controller => "workout_plans", :action => "index" })

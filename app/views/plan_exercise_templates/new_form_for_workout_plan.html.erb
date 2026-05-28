@@ -1,0 +1,48 @@
+<main class="page-shell">
+  <div class="page-topbar">
+    <a class="back-link" href="/">← Back to dashboard</a>
+    <a class="back-link" href="/workout_plans/<%= @the_workout_plan.id %>">Back to Workout Plan</a>
+  </div>
+
+  <h1 class="page-title">Add Exercise to Workout Plan</h1>
+  <p class="page-subtitle"><%= @the_workout_plan.title %></p>
+
+  <article class="form-card">
+    <form action="/insert_plan_exercise_from_workout_plan/<%= @the_workout_plan.id %>" method="post">
+      <div class="form-grid">
+        <div>
+          <label for="exercise_id_box">Exercise</label>
+          <select id="exercise_id_box" name="query_exercise_id">
+            <% @list_of_exercises.each do |an_exercise| %>
+              <option value="<%= an_exercise.id %>"><%= an_exercise.name %></option>
+            <% end %>
+          </select>
+        </div>
+
+        <div>
+          <label for="day_offset_box">Day number</label>
+          <input type="number" id="day_offset_box" name="query_day_offset" min="1">
+        </div>
+
+        <div>
+          <label for="sets_box">Sets</label>
+          <input type="number" id="sets_box" name="query_sets">
+        </div>
+
+        <div>
+          <label for="reps_box">Reps</label>
+          <input type="number" id="reps_box" name="query_reps">
+        </div>
+
+        <div>
+          <label for="order_within_workout_box">Order within workout day</label>
+          <input type="number" id="order_within_workout_box" name="query_order_within_workout" min="1">
+        </div>
+
+        <div class="action-row">
+          <button class="action-button" type="submit">Add exercise</button>
+        </div>
+      </div>
+    </form>
+  </article>
+</main>

@@ -51,7 +51,7 @@ class WorkoutPlansController < ApplicationController
     the_workout_plan.title = params.fetch("query_title")
     the_workout_plan.description = params.fetch("query_description")
     the_workout_plan.difficulty = params.fetch("query_difficulty")
-    the_workout_plan.duration_per_day = params.fetch("query_duration_per_day")
+    the_workout_plan.estimated_duration_min = params.fetch("query_duration_per_day")
     the_workout_plan.total_days = params.fetch("query_total_days")
     the_workout_plan.save
 
@@ -79,5 +79,35 @@ class WorkoutPlansController < ApplicationController
     end
 
     redirect_to("/workout_plans")
+  end
+
+  def new_form
+    render({ :template => "workout_plan_templates/new_form" })
+  end
+
+  def new_form_for_workout_plan
+    the_workout_plan_id = params.fetch("path_id")
+
+    matching_workout_plans = WorkoutPlan.where({ :id => the_workout_plan_id })
+    @the_workout_plan = matching_workout_plans.at(0)
+
+    @list_of_exercises = Exercise.all.order({ :name => :asc })
+
+    render({ :template => "plan_exercise_templates/new_form_for_workout_plan" })
+  end
+
+  def create_from_workout_plan
+    the_workout_plan_id = params.fetch("path_id")
+
+    the_plan_exercise = PlanExercise.new
+    the_plan_exercise.workout_plan_id = the_workout_plan_id
+    the_plan_exercise.exercise_id = params.fetch("query_exercise_id")
+    the_plan_exercise.sets = params.fetch("query_sets")
+    the_plan_exercise.reps = params.fetch("query_reps")
+    the_plan_exercise.day_offset = params.fetch("query_day_offset")
+    the_plan_exercise.order_within_workout = params.fetch("query_order_within_workout")
+    the_plan_exercise.save
+
+    redirect_to("/workout_plans/#{the_workout_plan_id}")
   end
 end

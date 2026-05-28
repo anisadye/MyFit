@@ -76,4 +76,15 @@ class PlanExercisesController < ApplicationController
 
     redirect_to("/workout_plans/#{the_workout_plan_id}")
   end
+
+  def new_form_for_workout_plan
+    the_workout_plan_id = params.fetch("path_id")
+
+    matching_workout_plans = WorkoutPlan.where({ :id => the_workout_plan_id })
+    @the_workout_plan = matching_workout_plans.at(0)
+
+    @list_of_exercises = Exercise.all.order({ :name => :asc })
+
+    render({ :template => "plan_exercise_templates/new_form_for_workout_plan" })
+  end
 end

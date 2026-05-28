@@ -1,0 +1,49 @@
+<main class="page-shell">
+  <div class="page-topbar">
+    <a class="back-link" href="/">← Back to dashboard</a>
+    <a class="back-link" href="/workout_plans">Back to Workout Plans</a>
+  </div>
+
+  <h1 class="page-title">Add a New Workout Plan</h1>
+  <p class="page-subtitle">Create a workout plan with a title, description, and schedule details.</p>
+
+  <article class="form-card">
+    <form action="/insert_workout_plan" method="post">
+      <div class="form-grid">
+        <div>
+          <label for="title_box">Title</label>
+          <input type="text" id="title_box" name="query_title">
+        </div>
+
+        <div>
+          <label for="description_box">Quick description</label>
+          <textarea id="description_box" name="query_description"></textarea>
+        </div>
+
+        <div>
+          <label for="difficulty_box">Difficulty</label>
+          <select id="difficulty_box" name="query_difficulty">
+            <option value="Easy">Easy</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Difficult">Difficult</option>
+            <option value="Varies">Varies</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="duration_per_day_box">Duration per day</label>
+          <input type="text" id="duration_per_day_box" name="query_duration_per_day">
+        </div>
+
+        <div>
+          <label for="total_days_box">Total days</label>
+          <input type="number" id="total_days_box" name="query_total_days">
+        </div>
+
+        <div class="action-row">
+          <button class="action-button" type="submit">Create workout plan</button>
+        </div>
+      </div>
+    </form>
+  </article>
+</main>
