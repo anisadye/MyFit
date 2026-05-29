@@ -78,7 +78,6 @@ class WorkoutLogExercisesController < ApplicationController
     matching_workout_log_exercises = WorkoutLogExercise.where({ :id => the_id })
     the_workout_log_exercise = matching_workout_log_exercises.at(0)
 
-    the_workout_log_exercise.workout_log_id = params.fetch("query_workout_log_id")
     the_workout_log_exercise.exercise_id = params.fetch("query_exercise_id")
     the_workout_log_exercise.log_day = params.fetch("query_log_day")
     the_workout_log_exercise.weight_used = params.fetch("query_weight_used")
@@ -87,7 +86,6 @@ class WorkoutLogExercisesController < ApplicationController
     the_workout_log_exercise.distance = params.fetch("query_distance")
     the_workout_log_exercise.speed = params.fetch("query_speed")
     the_workout_log_exercise.calories_burned = params.fetch("query_calories_burned")
-
     the_workout_log_exercise.save
 
     redirect_to("/workout_log_exercises/#{the_workout_log_exercise.id}")
